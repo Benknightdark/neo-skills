@@ -102,9 +102,9 @@ You are a code reviewer...
 ## Antigravity CLI
 
 Verified facts:
-- Antigravity CLI supports runtime background subagents and an `/agents` panel.
-- Antigravity CLI supports workspace skills in `.agents/skills/`.
-- Antigravity CLI docs describe skills/plugins as the reusable customization path.
+- Antigravity CLI supports runtime background subagents, workflows, and an `/agents` panel.
+- Antigravity's Customization System discovers workspace customizations in `.agents/` (`skills/*/SKILL.md`, `rules/*.md`, `rules.json`, `skills.json`), directory/project rules (`GEMINI.md`, `AGENTS.md`), plugins (`plugins/<name>/plugin.json`), hooks (`hooks.json`), and MCP configs (`mcp_config.json`).
+- Global customization discovery includes `~/.gemini/config/` alongside `~/.gemini/antigravity-cli/skills/`.
 
 Insufficient data:
 - No stable standalone custom sub-agent manifest format was verified for V1.
@@ -131,3 +131,10 @@ description: Reviews changed code in Antigravity CLI by delegating review work t
 
 Use this skill to run a focused code-review delegation...
 ```
+
+## Cross-CLI Best Practices (2026)
+
+- **Context budget**: Keep sub-agent `description` strings concise (they stay loaded for routing); place heavy instructions in the Markdown body or TOML `developer_instructions`.
+- **Least-privilege tool scoping**: Omit edit/shell tools for research, planning, auditing, and code-review sub-agents.
+- **Model tiering**: Route high-volume, low-complexity tasks (file scanning, boilerplate checks) to faster/smaller models when supported by the client frontmatter.
+- **`AGENTS.md` + `.agent.md` separation**: Keep repository-wide commands, architecture, and redlines in root `AGENTS.md`; keep role-specific personas and tool boundaries in client-specific sub-agent files (`.claude/agents/*.md`, `.codex/agents/*.toml`, `.github/agents/*.agent.md`, or `.agents/skills/*/SKILL.md`).

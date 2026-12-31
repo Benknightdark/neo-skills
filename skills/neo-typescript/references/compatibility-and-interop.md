@@ -73,10 +73,45 @@ Conflicts arise when an ES module attempts to `import` a pure CommonJS module (w
 
 ## 4. Legacy Compatibility Features
 
-*   **Enum Tree-Shaking Issues**:
-    *   Standard Enums compile into immediate IIFE double-mapped objects. Bundlers cannot statically verify if the IIFE has side-effects, so **standard enums are never tree-shaken**.
-    *   **Golden Solution**: Unless you need reverse mapping (value to key), **always prefer `const enum`**, which erases the IIFE and inlines constant values directly.
+*   **Enum Tree-Shaking & Erasability Issues**:
+    *   Standard `enum` compiles into immediate IIFE double-mapped objects, preventing tree-shaking and failing under `--erasableSyntaxOnly` and Node.js type stripping.
+    *   `const enum` requires whole-program inlining and **breaks under `isolatedModules`, `--erasableSyntaxOnly`, esbuild, SWC, Rolldown, and Node.js type stripping**.
+    *   **Golden Solution**: Prefer an **`as const` object paired with a derived union type**—zero runtime IIFE overhead, full tree-shaking, and 100% erasable:
+        ```ts
+        export const Status = {
+          Open: "open",
+          Closed: "closed",
+        } as const;
+        export type Status = (typeof Status)[keyof typeof Status];
+        ```
 *   **Namespaces**:
-    Legacy internal modules predating ES Modules. They compile into global scope mutations and should be avoided in modern codebases in favor of standard `import`/`export`.
+    Legacy internal modules predating ES Modules. Runtime `namespace` blocks fail under `--erasableSyntaxOnly` and should be avoided in favor of standard `import`/`export`.
 *   **Mixins**:
     Emulated using generic class factory patterns `function Scale<TBase extends Constructor>(Base: TBase)` to simulate multiple inheritance behavior.
+
+---
+
+## 5. TypeScript 5.8 – 7.1 Compiler & Modern `tsconfig.json` Baseline
+
+*   **TS 5.8 `--erasableSyntaxOnly`**: Disallows non-erasable TypeScript syntax (`enum`, `const enum`, runtime `namespace`, parameter properties, `import =` / `export =`, and angle-bracket `<T>x` assertions) so files run directly in Node.js type-stripping mode and erasable bundlers.
+*   **TS 5.9**: Adds `import defer` support and streamlines `tsc --init` output.
+*   **TS 6.0 (Default Flips & Deprecations)**: Final JavaScript-based compiler bridge release. Flips defaults to `strict: true`, `types: []` (stops auto-loading every `@types/*` package), and modern ECMAScript `target`. Deprecates `moduleResolution: "node"` and `baseUrl`.
+*   **TS 7.0 / 7.1 (Native Go Compiler)**: Ports `tsc` and the language service to Go (`@typescript/native`) for multi-threaded checking (`--checkers <n>`). Options deprecated in TS 6.0 (`target: "ES5"`, `moduleResolution: "node"`, `baseUrl`) become **hard build errors** (e.g., `TS5102`, `TS5108`).
+
+### Modern Baseline `tsconfig.json` (Post-6.0 / 7.x)
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": []
+  }
+}
+```
+For Vite/Rolldown/esbuild applications, set `"module": "ESNext"` and `"moduleResolution": "Bundler"` (with `"noEmit": true` when the bundler emits JavaScript).

@@ -60,5 +60,5 @@ All created or updated `AGENTS.md` files MUST comply with the design specificati
 2. **File Size Limit**:
    - Strictly `<= 32,768 bytes` (32 KiB).
 3. **Automated Validation**:
-   - Run `python3 skills/neo-harness/scripts/generate-agents-md.py --target-dir <repo-path> --validate`.
+   - Run `python3 "<SKILL_ROOT>/scripts/generate-agents-md.py" --target-dir <repo-path> --validate` (with `<SKILL_ROOT>` set to the `neo-harness` skill directory).
 

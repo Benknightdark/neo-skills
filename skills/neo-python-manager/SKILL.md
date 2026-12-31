@@ -6,8 +6,9 @@ description: >
   environment; or diagnose Python package manager setup from pyproject.toml, lock
   files, or requirements.txt.
 compatibility: "Supports any Python project containing pyproject.toml, requirements.txt, uv.lock, or poetry.lock."
+license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   category: "Environment"
 ---
 
@@ -21,7 +22,8 @@ metadata:
 
 ## Workflow
 1. **Perceive:**
-   - Scan the project root for characteristic files: `uv.lock`, `poetry.lock`, `pyproject.toml`, `requirements.txt`.
+   - Scan the project root for characteristic files: `uv.lock`, `poetry.lock`, `pyproject.toml`, `requirements*.txt`, `.venv/`.
+   - Inside `pyproject.toml`, inspect PEP 621 `[project]`, PEP 735 `[dependency-groups]`, `[tool.uv]` (including `[tool.uv.workspace]`), and `[tool.poetry]`.
    - Check the system environment to test if tools are installed: execute `uv --version` or `poetry --version`.
 2. **Reason:**
    - Determine the tool the project should use based on characteristic files (Priority: `uv` > `Poetry` > `pip`).
@@ -33,28 +35,38 @@ metadata:
 
 ## Tooling Commands Reference
 
-### 1. uv (Recommended: Ultra-fast Tool)
-- **Detection Criteria:** `uv.lock` exists.
+### 1. `uv` (Recommended: Fast Standards-Based Manager)
+- **Detection Criteria:** `uv.lock` or `[tool.uv]` exists (or greenfield projects using PEP 621 `[project]` + PEP 735 `[dependency-groups]`).
 - **Installation (Unix/macOS):** `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - **Installation (Windows):** `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 - **Common Commands:**
-  - `uv add <package>` (Add package)
-  - `uv sync` (Sync environment)
-  - `uv run <script.py>` (Run script)
+  - `uv init` (Initialize a PEP 621 project)
+  - `uv python install 3.14` / `uv python pin 3.14` (Manage Python interpreters)
+  - `uv add <package>` / `uv add --dev <pkg>` / `uv add --group docs <pkg>` (Uses PEP 735 `[dependency-groups]`)
+  - `uv sync` / `uv sync --no-dev` (CI/Docker prod) / `uv sync --locked`
+  - `uv run <script.py>` / `uv run --with <pkg> <script.py>` (Supports PEP 723 inline script metadata)
+  - `uvx <tool>` (Run ephemeral CLI tools without installing globally)
+  - Workspaces: Configure `[tool.uv.workspace]` for monorepos sharing a single `uv.lock`.
 
-### 2. Poetry
-- **Detection Criteria:** `poetry.lock` exists or `[tool.poetry]` in `pyproject.toml`.
+### 2. Poetry 2.x
+- **Detection Criteria:** `poetry.lock` exists or `[tool.poetry]` in `pyproject.toml`. (Poetry 2.0+ supports standard PEP 621 `[project]` metadata.)
 - **Installation (Cross-platform):** `curl -sSL https://install.python-poetry.org | python3 -`
 - **Common Commands:**
-  - `poetry add <package>` (Add package)
-  - `poetry install` (Install dependencies)
-  - `poetry run python <script.py>` (Run script)
+  - `poetry check` (Validate `pyproject.toml` and flag legacy fields)
+  - `poetry add <package>` / `poetry add --group dev <pkg>`
+  - `poetry install` / `poetry sync` (Replaces deprecated `poetry install --sync`)
+  - `poetry env activate` (Replaces removed `poetry shell` in Poetry 2.0+)
+  - `poetry run python <script.py>`
 
-### 3. venv + pip (Legacy Standard)
-- **Detection Criteria:** Only `requirements.txt` or `.venv` exists.
+### 3. `venv` + `pip` (Standard Library Fallback)
+- **Detection Criteria:** Only `requirements*.txt` or `.venv` exists.
+- **Create & Activate:**
+  - macOS/Linux: `python3 -m venv .venv && source .venv/bin/activate`
+  - Windows (PowerShell): `py -m venv .venv; .\.venv\Scripts\Activate.ps1`
 - **Common Commands:**
   - `pip install <package>`
   - `pip install -r requirements.txt`
+  - `pip install --group dev` (Where supported on modern pip with PEP 735 `[dependency-groups]`)
 
 ## Deliver
 - **Environment Detection Report:** Inform the current environment status (e.g., uv installed, poetry.lock detected).
@@ -64,3 +76,10 @@ metadata:
 ## Validate
 - Never execute installation commands directly without asking the user.
 - Installation commands must distinguish between operating systems (macOS/Linux vs Windows).
+
+## Official References
+- [uv Documentation](https://docs.astral.sh/uv/)
+- [Poetry Documentation](https://python-poetry.org/docs/)
+- [Python Packaging User Guide (PyPA)](https://packaging.python.org/)
+- [PEP 735 — Dependency Groups in `pyproject.toml`](https://peps.python.org/pep-0735/)
+- [PEP 723 — Inline Script Metadata](https://peps.python.org/pep-0723/)

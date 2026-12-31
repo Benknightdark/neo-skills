@@ -111,3 +111,4 @@ For multiple gateways, trace-ID-aware routing is necessary but does not remove e
 - [Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/)
 - [Profiles](https://opentelemetry.io/docs/concepts/signals/profiles/)
 - [Sampling](https://opentelemetry.io/docs/concepts/sampling/)
+- [Semantic Conventions (incl. Messaging & GenAI)](https://opentelemetry.io/docs/specs/semconv/)

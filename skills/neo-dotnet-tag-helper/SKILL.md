@@ -4,9 +4,9 @@ description: >
   Use this skill when the user asks to design, implement, refactor, or review custom
   ASP.NET Core Tag Helpers in C#, including TagBuilder usage, strongly typed attributes,
   dependency injection, ProcessAsync, and reusable Razor UI behavior.
-compatibility: "Supports .NET 6.0 through 11.0+ environments."
+compatibility: "Supports .NET 7.0 through 11.0+ environments."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   category: "Framework"
   pattern: generator
   output-format: csharp
@@ -17,7 +17,7 @@ metadata:
 ## Trigger On
 - The user requests to create, generate, or design a custom Razor Tag Helper in C#.
 - The user wants to encapsulate complex HTML/UI logic into reusable custom tags without using Partial Views or CSHTML.
-- The target framework is .NET 6.0 (LTS) and above.
+- The target framework is .NET 7.0 and above.
 
 ## Workflow (Generator Pattern)
 

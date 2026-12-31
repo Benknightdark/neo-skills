@@ -3,21 +3,21 @@ name: neo-rabbitmq
 description: >
   Use this skill when a request involves RabbitMQ message-topology design, reliability
   analysis, Broker operations, cluster or security configuration, monitoring,
-  troubleshooting, or performance optimization. Use stable RabbitMQ 4.3 by default
+  troubleshooting, or performance optimization. Use stable RabbitMQ 4.4 by default
   and keep development guidance language-neutral. Do not use this skill for
   language-specific Client APIs, website implementation, or Blog content.
 compatibility: No runtime is required; verify current RabbitMQ official documentation for version-sensitive commands, configuration defaults, or security behavior.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   pattern: "tool-wrapper,pipeline"
   domain: "messaging-operations-performance"
-  default-version: "4.3"
+  default-version: "4.4"
   source-revision: "2b61ea8d840a42e1ba46ee2f1fdf0f9aeec63bd9"
 ---
 
 # Neo RabbitMQ
 
-Use RabbitMQ 4.3 as the default baseline for language-neutral guidance on message design, Broker operations, and performance optimization.
+Use RabbitMQ 4.4 (stable since October 20, 2026) as the default baseline for language-neutral guidance on message design, Broker operations, and performance optimization, noting 4.3 compatibility where relevant.
 
 ## Scope Boundaries
 
@@ -40,7 +40,7 @@ If a request crosses the boundary, answer the language-neutral portion and ident
 ## Workflow
 
 1. Classify the request as topology design, reliability, routine operations, security, performance, troubleshooting, upgrade, or capacity planning.
-2. Identify the version. Use RabbitMQ 4.3 when no version is specified. For current-version behavior, development releases, release notes, Feature Flags, commands, or configuration defaults, consult current official documentation before answering.
+2. Identify the version. Use RabbitMQ 4.4 when no version is specified (switch to 4.3 only when the target environment specifies it). For current-version behavior, development releases, release notes, Feature Flags, commands, or configuration defaults, consult current official documentation before answering.
 3. Load only the required references:
    - Development and message semantics: references/development.md
    - Operations, management, and upgrades: references/operations.md
@@ -83,7 +83,7 @@ Describe symptoms and missing evidence first. Check version and configuration, n
 
 ## Fact-Checking Gate
 
-- Use sources-and-scope.md as the default RabbitMQ 4.3 source snapshot. The snapshot is not a substitute for current documentation.
+- Use sources-and-scope.md as the default RabbitMQ 4.4 baseline and 4.3 snapshot record. The snapshot is not a substitute for current documentation.
 - Treat versions, Feature Flags, Plugins, CLI syntax, configuration keys, defaults, ports, limits, compatibility, and security advisories as changeable information. Consult current official sources before answering.
 - Do not use RabbitMQ Blog content or turn language examples from tutorials or Client Libraries into assumed universal APIs.
 - For production data, message deletion, Queue clearing, permission changes, node shutdown, or upgrades, require sufficient environment evidence and provide rollback and verification steps.

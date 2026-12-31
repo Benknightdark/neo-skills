@@ -169,9 +169,13 @@ all = { level = "warn", priority = -1 }
 unwrap_used = "warn"
 ```
 
-### Cargo & Conditional Compilation Notes (1.85 – 1.100+)
+### Cargo & Conditional Compilation Notes (1.85 – 1.101+)
 * **MSRV-Aware Dependency Resolution (1.85+ / Edition 2024)**: Cargo automatically respects `package.rust-version` when selecting dependency versions.
 * **Workspace Publishing (1.90+)**: Use `cargo publish --workspace` to publish multi-crate workspaces in topological dependency order.
 * **Cargo Config `include` & TOML 1.1 (1.94+)**: Modularize shared `.cargo/config.toml` settings via `include`.
 * **Supply-Chain Cooldowns (1.100+)**: Configure `min-publish-age` (or `global-min-publish-age` in `.cargo/config.toml`) to avoid newly published malicious crate versions.
+* **Default Profiles, `trim-paths` & System Git CLI (1.101+)**:
+  * Configure default build/install profiles via `build.profile` and `install.profile` in `.cargo/config.toml` (e.g., `build.profile = "debug"` to preserve full debug info).
+  * Set `trim-paths = "object"` under `[profile.release]` to strip absolute local build paths from release artifacts.
+  * Cargo defaults to the system `git` CLI for remote Git dependencies, respecting global SSH and credential-helper configurations.
 * **Conditional Compilation (`cfg_select!`, 1.95+)**: Prefer `cfg_select! { unix => { ... } windows => { ... } _ => { ... } }` over chained `#[cfg(...)]` / `#[cfg(not(...))]` blocks or external `cfg-if` crates.

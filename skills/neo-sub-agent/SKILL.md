@@ -5,6 +5,9 @@ description: >
   custom agents, worker/reviewer/planner agents, background agents, or multi-agent
   workflows for Antigravity CLI, Codex, Claude Code, GitHub Copilot CLI, or neutral
   agent blueprints.
+license: MIT
+metadata:
+  version: "1.1.0"
 ---
 
 # Neo Sub-Agent
@@ -54,22 +57,22 @@ Collect or infer these fields, using safe defaults where reasonable:
 ### 4. Generate Files
 Read `references/client-adapters.md` before generating client-specific files.
 
-For repeatable output, create a JSON spec and run:
+With `<SKILL_ROOT>` set to the directory containing this `SKILL.md`, create a JSON spec and run:
 
 ```bash
-uv run skills/neo-sub-agent/scripts/render-sub-agent.py --spec spec.json
+uv run "<SKILL_ROOT>/scripts/render-sub-agent.py" --spec spec.json
 ```
 
 If `uv` is not available and the script has no external dependencies, use:
 
 ```bash
-python skills/neo-sub-agent/scripts/render-sub-agent.py --spec spec.json
+python3 "<SKILL_ROOT>/scripts/render-sub-agent.py" --spec spec.json
 ```
 
 Review the dry-run JSON. If the target paths and content are correct, write files:
 
 ```bash
-uv run skills/neo-sub-agent/scripts/render-sub-agent.py --spec spec.json --write
+uv run "<SKILL_ROOT>/scripts/render-sub-agent.py" --spec spec.json --write
 ```
 
 Use `--force` only when replacing an existing agent file is explicitly intended.
@@ -104,3 +107,10 @@ When reporting back to the user, use Traditional Chinese (Taiwan):
 - Do not give background agents write or shell access unless the task requires it.
 - Do not create multiple agents that can edit the same file set in parallel.
 - Do not treat model-generated review as a replacement for deterministic tests.
+
+## Official References
+- [Agent Skills Specification](https://agentskills.io/specification)
+- [AGENTS.md Open Format](https://agents.md/)
+- [Claude Code Subagents Documentation](https://code.claude.com/docs/en/sub-agents)
+- [GitHub Copilot Custom Agents](https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-custom-agents)
+- [OpenAI Codex Documentation](https://developers.openai.com/codex)

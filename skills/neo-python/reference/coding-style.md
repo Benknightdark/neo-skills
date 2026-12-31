@@ -1,10 +1,10 @@
 # Modern Python Style Guide: Evolution & Conventions
 
-This guide integrates syntax evolutions from Python 3.10 to 3.14 with PEP 8 naming conventions, aimed at providing a consistent, modern, and high-quality development standard.
+This guide integrates syntax evolutions from Python 3.10 to 3.15 with PEP 8 naming conventions, aimed at providing a consistent, modern, and high-quality development standard.
 
 ---
 
-## Part 1: Modern Syntax & Type Evolution (3.10 - 3.14)
+## Part 1: Modern Syntax & Type Evolution (3.10 - 3.15)
 
 ### 1. Union Type Operator (3.10+)
 Use `|` instead of `typing.Union` and `Optional`.
@@ -27,11 +27,13 @@ Use `typing.Self` when a class method returns an instance of itself.
 *   **✅ Recommended:** `def clone(self) -> Self: return self`
 
 ### 4. Exception Groups and Propagation (3.11+)
-Use `except*` to handle `ExceptionGroup` thrown in concurrent tasks.
+Use `except*` with `asyncio.TaskGroup` to handle `ExceptionGroup` thrown in concurrent tasks (`asyncio.gather()` does not raise `ExceptionGroup` by default).
 *   **✅ Recommended:**
     ```python
     try:
-        await asyncio.gather(t1, t2)
+        async with asyncio.TaskGroup() as tg:
+            tg.create_task(task1())
+            tg.create_task(task2())
     except* ValueError:
         log.error("Handling value errors")
     ```
@@ -48,9 +50,17 @@ Allows quote reuse and internal expression comments.
 ### 7. Deprecation Markers and Generic Defaults (3.13+)
 Use the `@deprecated` decorator and `Box[T = int]`.
 
-### 8. 3.14 Preview Features
-*   **Unparenthesized Exception Catching:** `except ValueError, TypeError:`
-*   **Deferred Annotation Evaluation:** `def set_next(self, node: Node):` (no string quotes required for Node)
+### 8. Python 3.14 Stable Features
+*   **Template String Literals / t-strings (PEP 750):** `query = t"SELECT * FROM users WHERE id = {user_id}"` for safe library-processed interpolation.
+*   **Unparenthesized Exception Catching (PEP 758):** `except ValueError, TypeError:`
+*   **Deferred Annotation Evaluation (PEP 649 / 749):** `def set_next(self, node: Node):` (no string quotes required for forward references).
+*   **Standardized Compression & Concurrency:** `compression.zstd` (PEP 784), official free-threaded builds (PEP 779), and stdlib subinterpreters (PEP 734).
+
+### 9. Python 3.15 Stable Features
+*   **Explicit Lazy Imports (PEP 810):** `lazy import json` defers module loading until first access.
+*   **Built-in `frozendict` (PEP 814) & `sentinel` (PEP 661):** Immutable mapping and standard unique marker values.
+*   **UTF-8 Default Encoding (PEP 686):** Consistent UTF-8 file I/O across platforms without manual `encoding="utf-8"` workarounds on Windows.
+*   **Comprehension Unpacking (PEP 798) & Profiling (PEP 799):** Unpacking inside comprehensions and the Tachyon sampling profiler package.
 
 ---
 
@@ -76,7 +86,7 @@ Use the `@deprecated` decorator and `Box[T = int]`.
 
 ### 5. Constants
 *   **Convention:** **SCREAMING_SNAKE_CASE**.
-*   **Example:** `MAX_RETRIES = 3`, `API_URL = "https://..."`
+*   **Example:** `MAX_RETRIES = 3`, `API_URL = "https://api.example.com/v1"`
 
 ---
 

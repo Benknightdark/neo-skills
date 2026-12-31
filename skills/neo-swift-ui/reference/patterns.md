@@ -85,3 +85,25 @@ ViewThatFits {
     VStack { ... } // Fallback here if width is insufficient
 }
 ```
+
+## 6. Custom Environment Entries (iOS 18+)
+**Pattern**: Use `@Entry` instead of boilerplate `EnvironmentKey` structs.
+
+```swift
+extension EnvironmentValues {
+    @Entry var cardStyle: CardStyle = .compact
+}
+```
+
+## 7. Liquid Glass Controls (iOS 26 / 27)
+**Pattern**: Keep Liquid Glass on floating navigation and control layers. Wrap related interactive glass controls in `GlassEffectContainer` for fluid morphing.
+
+```swift
+GlassEffectContainer {
+    HStack(spacing: 12) {
+        Button("Filter", systemImage: "line.3.horizontal.decrease") { }
+            .padding()
+            .glassEffect(.regular.interactive(true), in: .capsule)
+    }
+}
+```

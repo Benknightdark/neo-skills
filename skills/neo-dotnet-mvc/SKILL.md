@@ -4,7 +4,7 @@ description: >
   Use this skill when building, debugging, refactoring, or reviewing ASP.NET Core
   MVC apps with Razor views, controllers, ViewModels, validation, Tag Helpers,
   View Components, layouts, or server-rendered workflows.
-compatibility: "Supports .NET 6.0 through 11.0 environments. Requires .NET SDK installed locally."
+compatibility: "Supports .NET 7.0 through 11.0 environments. Requires .NET SDK installed locally."
 metadata:
   version: "1.1.0"
   category: "Framework"
@@ -15,7 +15,7 @@ metadata:
 ## Trigger On
 - The user requests to create, debug, refactor, or review ASP.NET Core MVC applications.
 - The project contains `Views` and `Controllers` directories and inherits from `Controller` (not `ControllerBase`).
-- The target framework is .NET 6.0 (LTS) and above.
+- The target framework is .NET 7.0 and above.
 - There is a need to optimize Server-Side Rendering (SSR) performance or improve view organizational structure.
 
 ## Workflow
@@ -36,15 +36,16 @@ metadata:
    - Check whether model validation correctly operates on both the frontend and backend.
    - Ensure Antiforgery tokens are correctly applied to all state-modifying requests.
 
-## Feature Roadmap (.NET 6 - 11)
+## Feature Roadmap (.NET 7 - 11)
 
-### .NET 6 & 7 (Foundation)
+### .NET 7 (Foundation)
 - **Tag Helpers**: Declarative HTML attribute extensions.
 - **View Components**: Logic-driven UI block modularization.
 - **Cache Tag Helper**: Server-side view fragment caching.
 - **Nullable Views**: Better Razor null safety support.
 
 ### .NET 8 & 9 (Productivity)
+- **Static Web Assets (`MapStaticAssets()`)**: Optimized build-time compression, fingerprinting, and caching for static assets (.NET 9+).
 - **Blazor Integration**: Hybrid development support for MVC and Blazor components.
 - **Antiforgery Improvements**: Global anti-forgery automatic validation optimization.
 - **Keyed Services in Controllers**: Finer-grained dependency injection support.
@@ -72,7 +73,7 @@ metadata:
 - **Validation Logic**: Provide a complete model validation and error prompting implementation plan.
 
 ## Validate
-- Ensure the code complies with C# 10+ syntax standards.
+- Ensure the code complies with C# 11+ syntax standards.
 - Validate endpoints correctly handle model validation failures and return form states.
 - Confirm static resources and scripts are correctly cached via `asp-append-version`.
 

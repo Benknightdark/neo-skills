@@ -1,4 +1,4 @@
-# Python Modernization & Evolution Guide (3.10 - 3.14+)
+# Python Modernization & Evolution Guide (3.10 - 3.15)
 
 This document summarizes important syntax evolutions from Python 3.10 to the latest versions, comparing "Outdated/Incorrect Practices" with "Modern/Correct Practices" to help developers write more readable, secure, and performant code.
 
@@ -65,15 +65,17 @@ These are the most common logical errors in Python development.
     ```
 
 ### B. Exception Groups
-*   **Outdated:** Traditional `except` easily misses other exceptions in concurrent tasks.
+*   **Outdated:** Traditional `except` easily misses other exceptions in concurrent tasks (and `asyncio.gather()` does not raise `ExceptionGroup` by default).
 *   **Modern:**
     ```python
     try:
-        await asyncio.gather(task1(), task2())
-    except* ValueError as e:
-        print("Handling all ValueError groups")
-    except* TypeError as e:
-        print("Handling all TypeError groups")
+        async with asyncio.TaskGroup() as tg:
+            tg.create_task(task1())
+            tg.create_task(task2())
+    except* ValueError as eg:
+        print(f"Handling {len(eg.exceptions)} ValueError(s)")
+    except* TypeError as eg:
+        print(f"Handling {len(eg.exceptions)} TypeError(s)")
     ```
 
 ---
@@ -149,13 +151,13 @@ These are the most common logical errors in Python development.
 
 ---
 
-## 5. Python 3.14 (Latest Preview)
+## 5. Python 3.14 (Stable)
 
-### A. Unparenthesized Exception Handling
+### A. Unparenthesized Exception Handling (PEP 758)
 *   **Outdated:** `except (ValueError, TypeError):`
 *   **Modern:** `except ValueError, TypeError:` (reduces visual noise)
 
-### B. Deferred Annotation Evaluation
+### B. Deferred Annotation Evaluation (PEP 649 / 749)
 *   **Outdated:** `def set_next(self, node: "Node"):` (requires string quotes for forward references)
 *   **Modern:**
     ```python
@@ -165,13 +167,35 @@ These are the most common logical errors in Python development.
             pass
     ```
 
-### C. Pathlib Native Copy and Move
-*   **Outdated:** `shutil.copy(file, dest)`
-*   **Modern:** `from pathlib import Path; Path("f.txt").copy("dest.txt")`
+### C. Pathlib Native Copy and Move & `compression.zstd` (PEP 784)
+*   **Outdated:** `shutil.copy(file, dest)` or external zstd wrappers for standard compression
+*   **Modern:** `from pathlib import Path; Path("f.txt").copy("dest.txt")` and `from compression import zstd`
+
+### D. Unsafe f-strings for SQL/HTML vs Template Strings (`t""`, PEP 750)
+*   **Outdated:** Building SQL/HTML queries via raw f-strings `f"SELECT * FROM users WHERE id = {uid}"`
+*   **Modern:** Use parameterized APIs or `t""` template strings processed by a sanitizing library.
 
 ---
 
-## 6. Resource Management (General Best Practice)
+## 6. Python 3.15 (Stable)
+
+### A. Ad-hoc `object()` Sentinels vs Built-in `sentinel` (PEP 661)
+*   **Outdated:** `_MISSING = object()` (poor `repr` and typing ergonomics)
+*   **Modern:** `MISSING = sentinel("MISSING")`
+
+### B. Manual Startup Deferral vs `lazy import` (PEP 810)
+*   **Outdated:** Repeating local `import` statements inside functions purely to speed up startup
+*   **Modern:** `lazy import heavy_module` at module top level
+
+### C. Platform-Dependent Default File Encoding vs UTF-8 Default (PEP 686)
+*   **Note:** Python 3.15 defaults to UTF-8 across platforms; keep explicit `encoding="utf-8"` when supporting Python 3.10–3.14.
+
+### D. Built-in `frozendict` (PEP 814) & Comprehension Unpacking (PEP 798)
+*   Use `frozendict(...)` for immutable configuration mappings instead of `MappingProxyType`, and `[*chunk for chunk in chunks]` where readability improves.
+
+---
+
+## 7. Resource Management (General Best Practice)
 Always use `with` statements to handle files and connections.
 *   **Incorrect:** Manually calling `f.close()`.
 *   **Correct:** `with open(...) as f:`.

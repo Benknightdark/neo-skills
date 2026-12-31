@@ -45,8 +45,9 @@ The snapshot is evidence for the content as of its revision. It is not evidence 
 
 Verify against official sources before answering time-sensitive questions about:
 
-- Collector, Operator, Helm, OBI, FaaS layer, or semantic-convention versions.
-- Signal or component maturity.
+- Collector, Operator, Helm, OBI, FaaS layer, or semantic-convention versions (including Messaging and GenAI conventions).
+- Declarative Configuration YAML schema (`file_format` versions) and SDK/Collector alignment.
+- Signal or component maturity (including Profiles and eBPF profiling tooling).
 - Component availability in a distribution.
 - Runtime, platform, kernel, architecture, or protocol support.
 - Default endpoints, limits, queue behavior, or feature gates.

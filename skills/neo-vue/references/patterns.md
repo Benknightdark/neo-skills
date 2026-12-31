@@ -21,7 +21,13 @@ This document defines the architectural guidelines for modern Vue 3 development,
       (e: 'update', id: number): void;
     }>();
     ```
-  - For default prop values with type-based declarations, utilize Reactive Props Destructure (Vue 3.5+) or `withDefaults()`.
+  - For default prop values with type-based declarations, utilize Reactive Props Destructure (Vue 3.5+, enabled by default) or `withDefaults()` (Vue <= 3.4). When passing a destructured prop into `watch()` or a composable, wrap it in a getter `() => title` to preserve reactivity.
+  - Prefer tuple syntax for `defineEmits` (Vue 3.3+):
+    ```typescript
+    const emit = defineEmits<{
+      update: [id: number];
+    }>();
+    ```
 - **Computed Properties (`computed`)**:
   - `computed` must be a pure function. Never generate side effects or mutate the original state inside a `computed` getter.
   - Avoid mutating the value returned by a computed property; treat it as read-only derived state.
@@ -32,10 +38,12 @@ This document defines the architectural guidelines for modern Vue 3 development,
   - The return values of Composables should be destructured into `ref`s for external use.
   - Properly clean up side effects (like event listeners or timers) inside `onUnmounted()` within the composable.
   - Use `toValue()` (Vue 3.3+) to normalize arguments that can be either a value, a ref, or a getter.
+  - Use `useTemplateRef()` (Vue 3.5+) for type-safe DOM template refs, `useId()` (Vue 3.5+) for SSR-safe unique element IDs, and `onWatcherCleanup()` (Vue 3.5+) to clean up async side effects inside `watch` callbacks.
 
-## 2. State Management (Pinia)
+## 2. State Management (Pinia 3 / 4)
 
 - **Use Setup Stores**: When defining Pinia stores, use the Setup syntax (similar to Composition API) rather than the Options syntax. This provides better alignment with the Composition API mental model and allows the use of composables within stores.
+  *Note*: **Pinia 4** targets Vue 3 exclusively and removes Vue 2 compatibility and deprecated legacy APIs.
   ```typescript
   export const useUserStore = defineStore('user', () => {
     const name = ref('Alice');
@@ -48,7 +56,7 @@ This document defines the architectural guidelines for modern Vue 3 development,
   ```
 - **Separation of Concerns**: Stores should focus solely on maintaining global/shared state. Trivial logic related to UI interactions or component-local state should remain within the Components.
 
-## 3. Routing Configuration (Vue Router)
+## 3. Routing Configuration (Vue Router 4 / 5)
 
 - **Use Named Routes**:
   - During development, always prefer navigating using the route `name` rather than the `path`. This prevents broken links if URL paths are refactored in the future.
@@ -80,3 +88,8 @@ This document defines the architectural guidelines for modern Vue 3 development,
 - Use `provide` and `inject` to avoid "prop drilling" when passing data through deeply nested component trees.
 - Keep mutations to reactive state inside the provider whenever possible. If an injector needs to update the data, the provider should also provide a function responsible for the mutation.
 - Use `Symbol` keys for injection to avoid naming collisions in large applications.
+
+## 7. Build Tooling & Vue 3.6 RC Awareness
+
+- **Vite 8**: Integrates **Rolldown** as the unified Rust-based bundler for faster builds and consistent dev/prod behavior.
+- **Vue 3.6 (RC)**: Introduces a reactivity core based on `alien-signals` and opt-in **Vapor Mode** (direct DOM compilation without Virtual DOM). Treat Vapor Mode and 3.6-only APIs as RC/preview until the project explicitly adopts Vue 3.6 stable.

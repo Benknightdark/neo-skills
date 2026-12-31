@@ -122,3 +122,15 @@ declare function makeWatchedObject<T>(obj: T): T & PropEventSource<T>;
 ### Intrinsic String Manipulation Types:
 Built-in compiler helper types:
 *   `Uppercase<T>`, `Lowercase<T>`, `Capitalize<T>`, `Uncapitalize<T>`.
+
+---
+
+## 7. Inference Control & Declaration Emit
+
+*   **`NoInfer<T>` (TS 5.4+)**: Prevents TypeScript from widening or inferring a generic type parameter from a specific argument position:
+    ```ts
+    function createFSM<S extends string>(states: S[], initial: NoInfer<S>) {
+      return { states, initial };
+    }
+    ```
+*   **`--isolatedDeclarations` (TS 5.5+)**: Requires explicit type annotations on exported functions, variables, and class members so tooling can emit `.d.ts` declaration files per file in parallel without running the full type checker.

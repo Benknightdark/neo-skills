@@ -94,3 +94,6 @@ This document is extracted from the official Vue Style Guide, incorporating esse
 ## 6. Order of Options and Attributes
 - **Component/instance options should be ordered consistently.** (e.g., `name` -> `components` -> `props` -> `emits` -> `setup` -> `computed` -> `watch` -> lifecycle hooks -> `methods` -> `template`).
 - **Attributes of elements should be ordered consistently.** (e.g., `is` -> `v-for` -> `v-if`/`v-show` -> `id` -> `ref`/`key` -> `v-model` -> other attributes -> `v-on` -> `v-html`/`v-text`).
+
+## 7. Official Reference
+- [Vue Style Guide](https://vuejs.org/style-guide/)

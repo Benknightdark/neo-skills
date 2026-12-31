@@ -10,7 +10,7 @@ license: MIT
 compatibility: Requires Node.js (ESM) to run the analyze-slop.js script.
 metadata:
   author: Ben Knight Dark
-  version: "1.1.0"
+  version: "1.2.0"
   patterns: reviewer, generator
 ---
 
@@ -71,9 +71,9 @@ Load the skill's focused reference material dynamically. Based on Step 1, load t
 
 ### Step 3 — Act: Review
 1.  Write the user's text to a temporary file or pass it directly as an argument to the analyzer.
-2.  Run `analyze-slop.js` non-interactively:
+2.  With `<SKILL_ROOT>` set to the directory containing this `SKILL.md`, run `analyze-slop.js` non-interactively:
     ```bash
-    node skills/neo-stop-slop/scripts/analyze-slop.js --input "[user input text]" --format json
+    node "<SKILL_ROOT>/scripts/analyze-slop.js" --input "[user input text]" --format json
     ```
 3.  Parse the JSON output and extract:
     *   **Slop Density Score**
@@ -99,7 +99,7 @@ In Article Rewrite mode, first extract and reorder the supplied information, the
 ### Step 5 — Verify
 1.  In general Rewrite mode, you may run the rewritten text through the analyzer again:
     ```bash
-    node skills/neo-stop-slop/scripts/analyze-slop.js --input "[rewritten text]" --format json
+    node "<SKILL_ROOT>/scripts/analyze-slop.js" --input "[rewritten text]" --format json
     ```
 2.  Compare `slopDensityScore` with the source as a style signal. Unless the user asks otherwise, do not treat `A+` or `< 0.5%` as a hard gate.
 3.  Do not use the analyzer to verify facts in Article Rewrite mode. Apply the fact and naturalness checks in `article-rewrite.md`, and output only the article body.
@@ -155,3 +155,11 @@ When the user asks for a general rewrite, format the response as follows. Do not
 ### 3. Article Rewrite output
 
 After applying `references/article-rewrite.md`, **output only the article body**. Do not add a title unless the user explicitly requests one or the source already has one. Do not output restructuring notes, analysis, fact lists, edit summaries, check results, or additional commentary.
+
+---
+
+## References
+
+- [Google Developer Documentation Style Guide](https://developers.google.com/style)
+- [Plain Language Guidelines](https://www.plainlanguage.gov/guidelines/)
+- [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/)

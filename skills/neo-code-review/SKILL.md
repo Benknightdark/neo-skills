@@ -7,6 +7,9 @@ description: >
   it after an AI agent finishes modifying code to inspect the current uncommitted working
   tree before handoff and report actionable findings with file and line evidence.
 compatibility: Requires Python 3.11+ and uv for the Git change helper.
+license: MIT
+metadata:
+  version: "1.1.0"
 ---
 
 # Code Review
@@ -23,9 +26,9 @@ Follow this read-only workflow. Report only actionable findings supported by evi
 
 1. **Define the review scope**
    - Use the files or snippets supplied by the user as the primary scope.
-   - If the user provides no scope and the current directory is a Git repository, run:
+   - If the user provides no scope and the current directory is a Git repository, run (with `<SKILL_ROOT>` set to the directory containing this `SKILL.md`):
      ```bash
-     uv run skills/neo-code-review/scripts/git-diff-reviewer.py --working-tree
+     uv run "<SKILL_ROOT>/scripts/git-diff-reviewer.py" --working-tree
      ```
    - Use `--staged` for staged-only changes and `--commit <range>` for a commit range.
    - Read surrounding code, related tests, and existing contracts. If no reviewable input exists, report it and stop.
@@ -82,3 +85,9 @@ Follow this read-only workflow. Report only actionable findings supported by evi
 6. **Apply the delivery gate**
    - If an automatic review finds `🔴 Critical Issues`, cannot establish the review scope, or cannot load the skill, do not declare completion or hand off.
    - After fixing findings, rerun the required checks and review the changes again.
+
+## References
+
+- [Google Engineering Practices — Code Review](https://google.github.io/eng-practices/review/)
+- [OWASP Code Review Guide](https://owasp.org/www-project-code-review-guide/)
+- [Conventional Comments](https://conventionalcomments.org/)

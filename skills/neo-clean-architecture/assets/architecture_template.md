@@ -16,8 +16,8 @@ The Domain layer is independent of databases, web frameworks, and libraries.
   - `id`: UniqueIdentifier
   - `[PropertyName]`: [PropertyType]
 * **Invariants & Operations**:
-  - `[MethodName]([parameters])`: [Explain what state changes are made and which invariants are verified]
-  - `constructor([parameters])`: [Initial validation rules upon instantiation]
+  - ``[MethodName]([parameters])``: [Explain what state changes are made and which invariants are verified]
+  - ``constructor([parameters])``: [Initial validation rules upon instantiation]
 
 ### 1.2 Value Objects
 

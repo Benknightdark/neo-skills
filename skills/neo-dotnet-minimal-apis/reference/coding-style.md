@@ -51,4 +51,4 @@ This guide aims to improve the development efficiency of Minimal APIs and ensure
 ## 4. File Organization
 
 - **Vertical Slice**: It is recommended to organize files by feature module rather than by class type (e.g., `Features/Users/UserEndpoints.cs`, `Features/Users/UserDto.cs`).
-- **File-scoped Namespace**: Always use File-scoped Namespaces (C# 10+) to reduce nesting.
+- **File-scoped Namespace**: Always use File-scoped Namespaces to reduce nesting.

@@ -178,3 +178,17 @@ Prefer class selectors in scoped styles.
 }
 </style>
 ```
+
+### 4.3 Passing Destructured Props Directly to `watch()` (Vue 3.5+)
+**❌ Bad**:
+```typescript
+const { userId } = defineProps<{ userId: string }>();
+watch(userId, (id) => fetchUser(id)); // Passes a plain string snapshot, not a reactive source
+```
+
+**✅ Good**:
+Wrap the destructured prop in a getter function so Vue tracks changes:
+```typescript
+const { userId } = defineProps<{ userId: string }>();
+watch(() => userId, (id) => fetchUser(id));
+```

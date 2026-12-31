@@ -5,8 +5,10 @@ description: >
   It structures code into Domain, Application, Infrastructure, and Presentation/API layers, enforcing inward-only dependencies.
   It advocates rich domain models, CQRS, and the Result pattern, operating on technology-neutral concepts without database or framework bindings.
 metadata:
+  version: "1.1.0"
   pattern: reviewer-generator
   domain: architecture
+license: MIT
 ---
 
 # Clean Architecture
@@ -90,7 +92,7 @@ Progress:
 ```
 
 ### 2. Architecture Review Template
-```markdown
+````markdown
 # Clean Architecture Review — [Project Name]
 
 ## Health Score: [Score]/10
@@ -113,4 +115,11 @@ Progress:
 ### 🟢 Info (Structural / Pipeline Enhancements)
 * **Location**: `path/to/file.ext`
 * **Remediation**: [Suggestion details]
-```
+````
+
+---
+
+## References
+- [The Clean Architecture — Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+- [CQRS — Martin Fowler](https://martinfowler.com/bliki/CQRS.html)
+- [Domain-Driven Design Reference — Eric Evans](https://www.domainlanguage.com/ddd/reference/)

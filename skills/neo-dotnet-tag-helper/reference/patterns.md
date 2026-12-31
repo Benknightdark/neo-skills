@@ -1,6 +1,6 @@
 # .NET Tag Helper Coding Conventions
 
-This guide defines the standards for developing high-quality, reusable C# Tag Helpers in .NET 6+.
+This guide defines the standards for developing high-quality, reusable C# Tag Helpers in .NET 7+.
 
 ## 1. Naming and Attributes
 

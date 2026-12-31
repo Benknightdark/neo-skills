@@ -1,10 +1,10 @@
 # .NET Web API Modern Patterns
 
-This document introduces recommended development patterns in the Controller-based mode for .NET 6 to 11+.
+This document introduces recommended development patterns in the Controller-based mode for .NET 7 to 11+.
 
 ## 1. Error Handling and Response Formats
 
-### 1.1 Problem Details (RFC 7807)
+### 1.1 Problem Details (RFC 9457)
 **Recommendation**: Unified use of `ProblemDetails` to handle error responses. In .NET 7+, call `builder.Services.AddProblemDetails()` in `Program.cs`.
 
 ### 1.2 Global Exception Handler (IExceptionHandler) - .NET 8+

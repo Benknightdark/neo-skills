@@ -4,25 +4,24 @@ description: >
   Use this skill when writing, reviewing, debugging, or modernizing C# code in .NET
   projects. Trigger for .cs/.csproj files, C# language-version questions, nullable
   reference types, records, pattern matching, async/cancellation, or version-appropriate
-  syntax from C# 10+.
-compatibility: "Supports C# 10 through 15. Adaptive to .NET 6.0 through 11.0 environments."
+  syntax from C# 11+.
+compatibility: "Supports C# 11 through 15. Adaptive to .NET 7.0 through 11.0 environments."
 metadata:
   version: "1.5.0"
   category: "Core"
 ---
 
-# Modern C# (10+) Expert Skill
+# Modern C# (11+) Expert Skill
 
 ## Trigger On
 - The user asks to write, debug, refactor, or review C# code.
 - The project directory contains `*.cs`, `*.csproj`, or single-file C# scripts.
-- The target framework is .NET 6.0 (LTS) and above.
+- The target framework is .NET 7.0 and above.
 - Code modernization is needed (e.g., converting legacy nested namespaces to File-scoped namespaces).
 
 ## Workflow
 1. **Perceive (Version Awareness):**
    - Check `.csproj` to identify `TargetFramework` and determine the syntax upper limit:
-     - `net6.0`: C# 10 (File-scoped namespaces, Global usings).
      - `net7.0`: C# 11 (Raw string literals, Required members).
      - `net8.0`: C# 12 (Primary Constructors, Collection Expressions).
      - `net9.0`: C# 13 (`params` collections, `Lock` object).
@@ -30,7 +29,7 @@ metadata:
      - `net11.0`: C# 15 (Union types, closed hierarchies, collection-spread arguments, labeled break/continue, extension indexers, inline unsafe expressions).
 2. **Reason (Planning Phase):**
    - Evaluate the modernization level of the current code to determine the refactoring strategy.
-   - In lower version environments (like .NET 6), avoid using higher version syntax (like Primary Constructors), but prioritize using File-scoped namespaces.
+   - In lower version environments (like .NET 7), avoid using higher version syntax (like Primary Constructors), while continuing to use File-scoped namespaces, Raw String Literals, and Required members.
    - In higher version environments, actively adopt new features to reduce boilerplate code.
 3. **Act (Execution Phase):**
    - Write high-quality code, prioritizing "syntactic sugar" to improve readability.
@@ -41,11 +40,9 @@ metadata:
    - Check if asynchronous operations correctly handle cancellation tokens (`CancellationToken`).
    - Ensure naming conventions comply with official .NET recommendations.
 
-## Feature Roadmap (C# 10 - 15)
+## Feature Roadmap (C# 11 - 15)
 
-### C# 10 & 11 (Foundation)
-- **File-scoped Namespaces:** Reduce indentation levels.
-- **Global Using Directives:** Centralize common namespaces management.
+### C# 11 (Foundation)
 - **Raw String Literals:** `"""..."""` easily handle multi-line and special characters.
 - **Required Members:** Ensure required properties during object initialization.
 - **List Patterns:** `if (list is [1, 2, ..])` powerful collection matching.
@@ -93,8 +90,8 @@ metadata:
 - [What's new in C# 13 (params collections, Lock object)](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13)
 - [What's new in C# 12 (Primary Constructors, Collection Expressions)](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12)
 - [What's new in C# 11 (Raw String Literals, Required Members)](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-11)
-- [What's new in C# 10 (File-scoped Namespaces, Global Usings)](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#c-version-10)
 - [Nullable Reference Types](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references)
+- [C# Coding Conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
 
 ### Internal References
 - [C# Coding Style and Naming Conventions Guide](reference/coding-style.md)

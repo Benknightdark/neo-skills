@@ -251,3 +251,12 @@ npx cucumber-js --tags "(@smoke or @ui) and (not @slow)"
 * **JS Third-Party Reporters**: `Multiple Cucumber HTML Reporter`, `Serenity/JS`, `ReportPortal.io adapter` (`agent-js-cucumber`), `cucumber-json-2-pdf`, `features2`.
 * **Environment Variable Security**: Define secrets such as `CUCUMBER_PUBLISH_TOKEN` only in the active terminal session (`export CUCUMBER_PUBLISH_TOKEN=...`) or CI secret configuration—never globally in `~/.bashrc`, `~/.bash_profile`, `~/.zshrc`, or system-wide environment files.
 * **CI Integration**: `cucumber-js` exits with a non-zero exit status whenever scenarios fail. Generate `junit` XML reports for CI test dashboards when required.
+
+---
+
+## 8. `@cucumber/cucumber` v13.x Notable Changes
+
+* **Node.js Support**: Adds Node.js 26.x support and drops Node.js 20.x and 25.x (target Node.js 22/24/26 LTS).
+* **Parallel Runtime**: Reimplemented on Node.js `worker_threads`; all `BeforeAll` and `AfterAll` hooks are guaranteed to execute (v13.2+ supports configuring where global hooks run).
+* **Formatters & Deprecations**: Redesigned `summary`/`progress`/`pretty` output; `SummaryFormatter`, `ProgressFormatter`, and `printAttachments` (use `includeAttachments`) are deprecated in v13.0+. `willBeRetried` inside `After` hooks is deprecated in v13.3.0+.
+* **Simultaneous Multiline Arguments (v13.3.0+)**: Steps can pass both a `DataTable` and a `DocString` together.

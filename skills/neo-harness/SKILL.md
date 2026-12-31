@@ -8,13 +8,16 @@ description: >
   The generated AGENTS.md MUST NOT exceed 32 KiB in size.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   type: "unified-harness-generator"
 ---
 
 # Unified Agent Harness Architect & Workflow Generator
 
 This skill integrates three core Agent engineering domains (**Harness Assessment**, **Execution Protocol**, and **Orchestration Architecture**) to analyze a target project and generate a tailored, strict `AGENTS.md` file (Harness Workflow Specification).
+
+> [!NOTE]
+> **Scope Boundary**: Use `neo-harness` when you only need to create or update the root `AGENTS.md`. If you need to inventory the repository and build a full `.neo_harness/` engineering environment (architecture docs, persistent plans, script catalog, and conditional governance assets), use `neo-harness-project` instead.
 
 ## Core Principle
 
@@ -32,17 +35,17 @@ The generated `AGENTS.md` acts as the single source of truth governing all AI Ag
 
 ## Quick Automation (Non-Interactive Generator Script)
 
-To quickly analyze a repository and generate or preview an `AGENTS.md` file, run the non-interactive script:
+With `<SKILL_ROOT>` set to the directory containing this `SKILL.md`, run the non-interactive script to quickly analyze a repository and generate or preview an `AGENTS.md` file:
 
 ```bash
 # Preview generated content (dry-run)
-python3 skills/neo-harness/scripts/generate-agents-md.py --target-dir /path/to/repo --dry-run
+python3 "<SKILL_ROOT>/scripts/generate-agents-md.py" --target-dir /path/to/repo --dry-run
 
 # Generate AGENTS.md directly in target repository
-python3 skills/neo-harness/scripts/generate-agents-md.py --target-dir /path/to/repo --force
+python3 "<SKILL_ROOT>/scripts/generate-agents-md.py" --target-dir /path/to/repo --force
 
 # Validate existing AGENTS.md against assets/AGENTS.md.template design specification
-python3 skills/neo-harness/scripts/generate-agents-md.py --target-dir /path/to/repo --validate
+python3 "<SKILL_ROOT>/scripts/generate-agents-md.py" --target-dir /path/to/repo --validate
 ```
 
 ---
@@ -73,8 +76,12 @@ All created or modified `AGENTS.md` files MUST strictly contain the following 4 
 
 ### Step 4 — Verify Template Compliance & Quality Gate
 1. Validate structural compliance against `assets/AGENTS.md.template`:
-   - Run `python3 skills/neo-harness/scripts/generate-agents-md.py --target-dir /path/to/repo --validate`.
+   - Run `python3 "<SKILL_ROOT>/scripts/generate-agents-md.py" --target-dir /path/to/repo --validate`.
 2. Check the file size of the generated `AGENTS.md`:
    - Must be `<= 32,768 bytes`.
    - If over 32 KiB, prune redundant descriptions or move extended reference docs to separate files under `.agents/` or `docs/`.
 3. Validate syntax and markdown formatting.
+
+## References
+- [AGENTS.md Open Format](https://agents.md/)
+- [Agent Skills Specification](https://agentskills.io/specification)

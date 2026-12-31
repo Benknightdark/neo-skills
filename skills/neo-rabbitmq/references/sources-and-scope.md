@@ -2,15 +2,21 @@
 
 ## Default Version
 
-Use the stable RabbitMQ 4.3 documentation as the default knowledge baseline for this skill:
+Use stable **RabbitMQ 4.4** (released October 20, 2026) as the default knowledge baseline for this skill, while retaining **RabbitMQ 4.3** compatibility notes:
 
-- Source directory: rabbitmq-website/versioned_docs/version-4.3
-- Source repository: rabbitmq-website
-- Source snapshot: 2b61ea8d840a42e1ba46ee2f1fdf0f9aeec63bd9
-- In the same source repository, docs is the 4.4 development version, not the default version for this skill.
-- versioned_docs/version-4.2, versioned_docs/version-4.1, versioned_docs/version-4.0, and versioned_docs/version-3.13 are older versions; switch to them only when the user explicitly specifies one.
+- Current default baseline: `https://www.rabbitmq.com/docs/4.4`
+- Release information & support status: `https://www.rabbitmq.com/release-information`
+- Historical snapshot baseline (4.3 docs):
+  - Source directory: `rabbitmq-website/versioned_docs/version-4.3`
+  - Source repository: `rabbitmq-website`
+  - Source snapshot: `2b61ea8d840a42e1ba46ee2f1fdf0f9aeec63bd9`
+- Older versions (`4.3`, `4.2`, `4.1`, `4.0`, `3.13`): switch to them only when the user explicitly specifies one.
 
-The source repository README identifies 4.3 as the stable documentation path and docs as the 4.4 development version. Because versioned documentation shares the website repository, use the correct version directory instead of relying on docs alone.
+### RabbitMQ 4.4 Additions (Language-Neutral Highlights)
+
+- **Quorum Queues**: Producer-side delayed messages, consumer deferred messages (using deferral tokens), and availability-zone-aware member placement.
+- **AMQP 1.0**: Improved connection uniqueness handling.
+- Retain RabbitMQ 4.3 fundamentals (Khepri metadata store, strict priority levels on Quorum Queues, delayed retries, and disabled default non-Durable non-Exclusive Classic Queues).
 
 ## Topic Map
 
@@ -47,10 +53,12 @@ The source snapshot provides a traceable baseline but does not guarantee current
 - TLS, OAuth, LDAP, certificates, authentication, CVEs, security advisories, and third-party component status.
 - Performance numbers, capacity, latency, monitoring thresholds, and recommendations for a specific host or container environment.
 
-If current-source verification cannot be completed, state explicitly that the answer uses the 4.3 snapshot and list changeable items as pending verification.
+If current-source verification cannot be completed, state explicitly that the answer uses the 4.4 baseline (with the 4.3 snapshot recorded above) and list changeable items as pending verification.
 
 ### Official Documentation
 
-- [RabbitMQ 4.3 documentation](https://www.rabbitmq.com/docs/4.3)
+- [RabbitMQ 4.4 documentation](https://www.rabbitmq.com/docs/4.4)
+- [RabbitMQ Release Information](https://www.rabbitmq.com/release-information)
+- [RabbitMQ 4.3 documentation (compatibility)](https://www.rabbitmq.com/docs/4.3)
 - [RabbitMQ documentation home](https://www.rabbitmq.com/docs)
 - [RabbitMQ website repository](https://github.com/rabbitmq/rabbitmq-website)

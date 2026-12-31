@@ -36,6 +36,7 @@ Text("Hello")
 
 ## Preview Patterns (iOS 17+)
 - Always use the `#Preview` macro for view development.
+- Use `@Previewable` (iOS 18+) for local interactive `@State` inside `#Preview` blocks without wrapping helper views.
 - Provide mock data and ensure testing for Dark Mode and Dynamic Type.
 
 ```swift

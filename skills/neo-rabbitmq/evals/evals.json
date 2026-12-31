@@ -3,10 +3,10 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Using language-neutral RabbitMQ 4.3 concepts, design the Exchange, Binding, Queue, confirmation, and retry topology for order events.",
+      "prompt": "Using language-neutral RabbitMQ 4.4 concepts, design the Exchange, Binding, Queue, confirmation, and retry topology for order events.",
       "expected_output": "State assumptions first, then describe the protocol, Virtual Host, Exchange, Binding, Queue type, Publisher Confirm, Consumer Ack, retry, and Dead Letter paths. Do not include Client code in any programming language.",
       "assertions": [
-        "It clearly uses RabbitMQ 4.3 as the baseline before current-version verification",
+        "It clearly uses RabbitMQ 4.4 as the baseline before current-version verification",
         "It distinguishes routing success, Publisher Confirm, and Consumer Ack semantics",
         "It lists verification methods for duplicate delivery, retry limits, and Dead Lettering",
         "It uses only topology and protocol semantics and contains no Java, Python, C#, or other language API code"
@@ -36,7 +36,7 @@
     },
     {
       "id": 4,
-      "prompt": "Plan TLS, Virtual Host, least privilege, Management, and CLI administration for a RabbitMQ 4.3 cluster.",
+      "prompt": "Plan TLS, Virtual Host, least privilege, Management, and CLI administration for a RabbitMQ 4.4 cluster.",
       "expected_output": "Separate network and certificates, Authentication, Authorization, Virtual Host, Management, CLI, monitoring accounts, and verification steps. Keep secrets out of examples.",
       "assertions": [
         "It distinguishes Authentication from Authorization",
@@ -94,7 +94,7 @@
       "prompt": "Plan Kubernetes RabbitMQ operations from the Operator perspective.",
       "expected_output": "Request Operator, RabbitMQ, Kubernetes, and CRD versions first. Then check storage, TLS, monitoring, Pod Disruption, upgrades, Operator logs, and RabbitMQ Broker health separately.",
       "assertions": [
-        "It does not treat non-versioned Operator documentation as RabbitMQ 4.3 Broker documentation",
+        "It does not treat non-versioned Operator documentation as RabbitMQ 4.4 Broker documentation",
         "It requires version and CRD compatibility checks",
         "It covers storage, TLS, monitoring, upgrades, and troubleshooting",
         "It does not provide unverified deletion, rebuild, or downtime commands"

@@ -9,7 +9,7 @@ description: >
   instrumentation code or custom Collector components.
 compatibility: No runtime required. Network access is required to verify current versions, component status, security advisories, and other time-sensitive claims.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   pattern: "tool-wrapper,pipeline"
   domain: "observability-operations"
   source-revision: "b18eb4d01fab9be2c5c22b1aaafdeb23ba97e3d4"

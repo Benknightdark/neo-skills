@@ -1,6 +1,6 @@
 # Layered RabbitMQ Troubleshooting
 
-Use this reference as a language-neutral investigation process based on RabbitMQ 4.3 troubleshooting documentation. The primary sources are troubleshooting/index.md, troubleshooting-networking.md, troubleshooting-ssl.md, troubleshooting-oauth2.md, monitoring/index.md, memory-use/index.md, connections/index.md, channels/index.md, publishers/index.md, alarms.md, and flow-control.md.
+Use this reference as a language-neutral investigation process based on RabbitMQ 4.4 troubleshooting documentation (compatible with 4.3 unless noted). The primary sources are troubleshooting/index.md, troubleshooting-networking.md, troubleshooting-ssl.md, troubleshooting-oauth2.md, monitoring/index.md, memory-use/index.md, connections/index.md, channels/index.md, publishers/index.md, alarms.md, and flow-control.md.
 
 ## Troubleshooting Loop
 
@@ -76,9 +76,9 @@ After a change, verify at least:
 
 ### Sources
 
-- [Troubleshooting Guidance](https://www.rabbitmq.com/docs/4.3/troubleshooting)
-- [Troubleshooting Network Connectivity](https://www.rabbitmq.com/docs/4.3/troubleshooting-networking)
-- [Monitoring](https://www.rabbitmq.com/docs/4.3/monitoring)
-- [Reasoning About Memory Usage](https://www.rabbitmq.com/docs/4.3/memory-use)
-- [Publishers](https://www.rabbitmq.com/docs/4.3/publishers)
-- [Memory and Disk Alarms](https://www.rabbitmq.com/docs/4.3/alarms)
+- [Troubleshooting Guidance](https://www.rabbitmq.com/docs/4.4/troubleshooting)
+- [Troubleshooting Network Connectivity](https://www.rabbitmq.com/docs/4.4/troubleshooting-networking)
+- [Monitoring](https://www.rabbitmq.com/docs/4.4/monitoring)
+- [Reasoning About Memory Usage](https://www.rabbitmq.com/docs/4.4/memory-use)
+- [Publishers](https://www.rabbitmq.com/docs/4.4/publishers)
+- [Memory and Disk Alarms](https://www.rabbitmq.com/docs/4.4/alarms)

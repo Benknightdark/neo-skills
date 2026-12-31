@@ -40,28 +40,26 @@
 import { ref, computed } from 'vue';
 
 // ==========================================
-// 1. 屬性 (Props) 定義 — 嚴格使用強型別聲明
+// 1. 屬性 (Props) 定義 — Vue 3.5+ Reactive Props Destructure
 // ==========================================
-const props = withDefaults(
-  defineProps<{
-    title: string;
-    badge?: string;
-    buttonText?: string;
-    isLoading?: boolean;
-  }>(),
-  {
-    badge: '',
-    buttonText: '確定',
-    isLoading: false
-  }
-);
+const {
+  title,
+  badge = '',
+  buttonText = '確定',
+  isLoading = false,
+} = defineProps<{
+  title: string;
+  badge?: string;
+  buttonText?: string;
+  isLoading?: boolean;
+}>();
 
 // ==========================================
-// 2. 事件 (Emits) 定義 — 嚴格使用強型別聲明
+// 2. 事件 (Emits) 定義 — 簡潔強型別 tuple 語法 (Vue 3.3+)
 // ==========================================
 const emit = defineEmits<{
-  (e: 'action', clickCount: number): void;
-  (e: 'update:input', value: string): void;
+  action: [clickCount: number];
+  'update:input': [value: string];
 }>();
 
 // ==========================================
@@ -224,3 +222,4 @@ function handleAction() {
   to { transform: rotate(360deg); }
 }
 </style>
+

@@ -294,3 +294,13 @@ This document lists common mistakes (Anti-Patterns) in JavaScript development an
 
 - **Legacy**: `users.reduce((acc, user) => { (acc[user.role] ||= []).push(user); return acc; }, {});` (Verbose reduce logic)
 - **Modern**: `Object.groupBy(users, user => user.role);` (Clear intent, native support)
+
+### 5.10 Cross-Realm Error Detection (ES2026+)
+
+- **Legacy**: `if (err instanceof Error)` (Returns `false` across iframes or Node `vm` realms)
+- **Modern**: `if (Error.isError(err))` (Reliable brand check across realms)
+
+### 5.11 Legacy `Date` Arithmetic vs `Temporal` (Stage 4 / Node.js 26 LTS)
+
+- **Legacy**: Mutating `Date` objects in place (e.g., `date.setMonth(...)`) with ambiguous timezone handling
+- **Modern**: When targeting Node.js 26 LTS or environments with `Temporal`, prefer immutable `Temporal.PlainDate` / `Temporal.ZonedDateTime` for calendar and timezone math.

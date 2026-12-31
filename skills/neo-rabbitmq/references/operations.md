@@ -1,6 +1,6 @@
 # RabbitMQ Operations and Management
 
-Use this reference for RabbitMQ 4.3 Broker management. The primary sources are configure.md, manage-rabbitmq.md, cli.md, management-cli.md, management/index.md, definitions.md, plugins.md, access-control.md, vhosts.md, policies.md, clustering.md, cluster-formation.md, networking.md, ssl/index.md, backup.md, snapshots.md, upgrade.md, rolling-upgrade.md, and production-checklist.md.
+Use this reference for RabbitMQ 4.4 Broker management (compatible with 4.3 unless noted). The primary sources are configure.md, manage-rabbitmq.md, cli.md, management-cli.md, management/index.md, definitions.md, plugins.md, access-control.md, vhosts.md, policies.md, clustering.md, cluster-formation.md, networking.md, ssl/index.md, backup.md, snapshots.md, upgrade.md, rolling-upgrade.md, and production-checklist.md.
 
 ## Operations Lifecycle
 
@@ -39,7 +39,7 @@ If data is insufficient, do not provide a one-step restart, deletion, clearing, 
 
 - Cluster membership, metadata, and Queue or Stream Replica scope are different concerns. Distinguish cluster membership, Definitions replication, and message-data replication.
 - Cluster design must check Node Names, Peer Discovery, Erlang Cookie or equivalent authentication, DNS, Firewall rules, time synchronization, Leader or Replica placement, Client connection distribution, and quorum conditions.
-- RabbitMQ 4.3 cluster documentation emphasizes odd node counts and discourages two-node clusters. Validate the node count against Queue or Stream replication factors, failure model, capacity, and maintenance strategy.
+- RabbitMQ 4.3+ cluster documentation emphasizes odd node counts and discourages two-node clusters. Validate the node count against Queue or Stream replication factors, failure model, capacity, and maintenance strategy. In RabbitMQ 4.4+, also review availability-zone-aware Quorum Queue member placement when operating multi-AZ clusters.
 - Adding nodes does not automatically solve throughput problems. Metadata changes, cross-node routing, replication, Connection distribution, and data placement can add new costs.
 - Before node maintenance, confirm that no object would lose quorum or a required Replica. Follow the applicable Queue, Stream, and upgrade documentation. Do not stop a node without health evidence.
 
@@ -61,17 +61,17 @@ If data is insufficient, do not provide a one-step restart, deletion, clearing, 
 
 ## Kubernetes Operator
 
-Kubernetes Operator documentation is in the non-versioned kubernetes/operator/ path. For Operator questions, confirm the versions of the Operator, RabbitMQ Cluster Operator, Topology Operator, Kubernetes, and RabbitMQ first. Verify CRDs, storage, TLS, monitoring, Pod Disruption, upgrades, and Operator logs separately. Do not treat Operator documentation as a replacement for versioned RabbitMQ 4.3 Broker documentation.
+Kubernetes Operator documentation is in the non-versioned kubernetes/operator/ path. For Operator questions, confirm the versions of the Operator, RabbitMQ Cluster Operator, Topology Operator, Kubernetes, and RabbitMQ first. Verify CRDs, storage, TLS, monitoring, Pod Disruption, upgrades, and Operator logs separately. Do not treat Operator documentation as a replacement for versioned RabbitMQ 4.4 Broker documentation.
 
 ### Sources
 
-- [Configuration](https://www.rabbitmq.com/docs/4.3/configure)
-- [Command Line Tools](https://www.rabbitmq.com/docs/4.3/cli)
-- [Management Plugin](https://www.rabbitmq.com/docs/4.3/management)
-- [Authentication, Authorization, and Access Control](https://www.rabbitmq.com/docs/4.3/access-control)
-- [Virtual Hosts](https://www.rabbitmq.com/docs/4.3/vhosts)
-- [Policies](https://www.rabbitmq.com/docs/4.3/policies)
-- [Clustering Guide](https://www.rabbitmq.com/docs/4.3/clustering)
-- [TLS Support](https://www.rabbitmq.com/docs/4.3/ssl)
-- [Rolling Upgrade](https://www.rabbitmq.com/docs/4.3/rolling-upgrade)
-- [Production Deployment Guidelines](https://www.rabbitmq.com/docs/4.3/production-checklist)
+- [Configuration](https://www.rabbitmq.com/docs/4.4/configure)
+- [Command Line Tools](https://www.rabbitmq.com/docs/4.4/cli)
+- [Management Plugin](https://www.rabbitmq.com/docs/4.4/management)
+- [Authentication, Authorization, and Access Control](https://www.rabbitmq.com/docs/4.4/access-control)
+- [Virtual Hosts](https://www.rabbitmq.com/docs/4.4/vhosts)
+- [Policies](https://www.rabbitmq.com/docs/4.4/policies)
+- [Clustering Guide](https://www.rabbitmq.com/docs/4.4/clustering)
+- [TLS Support](https://www.rabbitmq.com/docs/4.4/ssl)
+- [Rolling Upgrade](https://www.rabbitmq.com/docs/4.4/rolling-upgrade)
+- [Production Deployment Guidelines](https://www.rabbitmq.com/docs/4.4/production-checklist)

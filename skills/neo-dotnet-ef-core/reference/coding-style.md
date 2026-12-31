@@ -39,4 +39,4 @@ This guide aims to improve the readability and maintainability of Entity Framewo
 ## 5. File Organization
 
 - **Data Directory**: Place `DbContext`, entity definitions, and configurations under `Data/` or `Infrastructure/Persistence/`.
-- **File-scoped Namespace**: Always use File-scoped Namespaces (C# 10+).
+- **File-scoped Namespace**: Always use File-scoped Namespaces.

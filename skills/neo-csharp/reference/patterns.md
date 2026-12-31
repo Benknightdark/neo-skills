@@ -1,10 +1,10 @@
 # Modern C# Patterns Guide
 
-This document introduces recommended development patterns in C# 10 through 15+, aiming to simplify code and improve performance using modern syntax.
+This document introduces recommended development patterns in C# 11 through 15+, aiming to simplify code and improve performance using modern syntax.
 
 ## 1. Architecture and Declaration Patterns
 
-### 1.1 File-scoped Namespaces (C# 10+)
+### 1.1 File-scoped Namespaces
 **Recommendation**: Reduce brace nesting to make the code structure flatter.
 ```csharp
 namespace MyProject.Services; // Recommended

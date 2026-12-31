@@ -1,6 +1,6 @@
 # RabbitMQ Performance, Capacity, and Monitoring
 
-Use this reference for RabbitMQ 4.3 performance analysis. The primary sources are production-checklist.md, monitoring/index.md, prometheus/index.md, memory.md, memory-use/index.md, connections/index.md, channels/index.md, flow-control.md, consumer-prefetch.md, publishers/index.md, queues.md, quorum-queues/index.md, streams.md, and alarms.md.
+Use this reference for RabbitMQ 4.4 performance analysis (compatible with 4.3 unless noted). The primary sources are production-checklist.md, monitoring/index.md, prometheus/index.md, memory.md, memory-use/index.md, connections/index.md, channels/index.md, flow-control.md, consumer-prefetch.md, publishers/index.md, queues.md, quorum-queues/index.md, streams.md, and alarms.md.
 
 ## Establish a Comparable Baseline
 
@@ -87,12 +87,12 @@ Treat results as observations for the same topology and workload only. Do not pr
 
 ### Sources
 
-- [Production Deployment Guidelines](https://www.rabbitmq.com/docs/4.3/production-checklist)
-- [Monitoring](https://www.rabbitmq.com/docs/4.3/monitoring)
-- [Prometheus and Grafana](https://www.rabbitmq.com/docs/4.3/prometheus)
-- [Reasoning About Memory Usage](https://www.rabbitmq.com/docs/4.3/memory-use)
-- [Connections](https://www.rabbitmq.com/docs/4.3/connections)
-- [Channels](https://www.rabbitmq.com/docs/4.3/channels)
-- [Flow Control](https://www.rabbitmq.com/docs/4.3/flow-control)
-- [Consumer Prefetch](https://www.rabbitmq.com/docs/4.3/consumer-prefetch)
-- [Memory and Disk Alarms](https://www.rabbitmq.com/docs/4.3/alarms)
+- [Production Deployment Guidelines](https://www.rabbitmq.com/docs/4.4/production-checklist)
+- [Monitoring](https://www.rabbitmq.com/docs/4.4/monitoring)
+- [Prometheus and Grafana](https://www.rabbitmq.com/docs/4.4/prometheus)
+- [Reasoning About Memory Usage](https://www.rabbitmq.com/docs/4.4/memory-use)
+- [Connections](https://www.rabbitmq.com/docs/4.4/connections)
+- [Channels](https://www.rabbitmq.com/docs/4.4/channels)
+- [Flow Control](https://www.rabbitmq.com/docs/4.4/flow-control)
+- [Consumer Prefetch](https://www.rabbitmq.com/docs/4.4/consumer-prefetch)
+- [Memory and Disk Alarms](https://www.rabbitmq.com/docs/4.4/alarms)

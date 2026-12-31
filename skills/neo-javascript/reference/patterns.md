@@ -1,6 +1,6 @@
 # Modern JavaScript Patterns Guide
 
-This document introduces recommended development patterns in ES6 through ES2025+, aiming to simplify code and improve reliability using modern syntax.
+This document introduces recommended development patterns in ES6 through ES2026+ and Stage 4 features, aiming to simplify code and improve reliability using modern syntax.
 
 ## 1. Module and Declaration Patterns
 
@@ -209,8 +209,8 @@ try {
 }
 ```
 
-### 4.4 Explicit Resource Management (ES2025+)
-**Recommendation**: Use the `using` keyword for automatic and deterministic cleanup of resources (like file handles, database connections, or subscriptions).
+### 4.4 Explicit Resource Management (Stage 4 / Node.js 24+)
+**Recommendation**: Use the `using` keyword for automatic and deterministic cleanup of resources (like file handles, database connections, or subscriptions). Check target runtime support before adopting without transpilation.
 ```javascript
 function processFile() {
   using file = openFile('data.txt'); // Automatically closed when function exits
@@ -240,13 +240,36 @@ const intersection = setA.intersection(setB); // Set {2, 3}
 const difference = setA.difference(setB);     // Set {1}
 ```
 
-### 5.2 Iterator Helpers
+### 5.2 Iterator Helpers (ES2025) & `Iterator.concat` (ES2026)
 **Recommendation**: Use lazy iterator methods for memory-efficient data processing.
 ```javascript
 const firstFiveEven = Iterator.from(hugeArray)
   .filter(n => n % 2 === 0)
   .take(5)
   .toArray();
+
+const merged = Iterator.concat(primaryItems, fallbackItems).toArray();
+```
+
+### 5.3 ES2026 Built-ins (`Map.getOrInsertComputed`, `Array.fromAsync`, `Uint8Array` Base64/Hex, `Error.isError`)
+**Recommendation**: Replace manual boilerplate with standard ES2026 helpers when targeting compatible runtimes (e.g., Node.js 26 LTS / modern evergreen browsers).
+```javascript
+// Map upsert without manual has/set
+const buckets = new Map();
+const list = buckets.getOrInsertComputed(key, () => []);
+list.push(item);
+
+// Async iterable collection
+const pages = await Array.fromAsync(fetchPages('/api/users'));
+
+// Native Base64 / Hex conversion
+const bytes = Uint8Array.fromBase64(encoded);
+const hex = bytes.toHex();
+
+// Cross-realm-safe error check
+if (Error.isError(value)) {
+  console.error(value.message);
+}
 ```
 
 ---

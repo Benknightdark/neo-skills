@@ -4,6 +4,10 @@ description: >
   Use this skill when the user gives vague, emotional, fragmented, screenshot-based,
   or complaint-style requirements and wants them converted into structured specs,
   acceptance criteria, or clarifying questions.
+license: MIT
+metadata:
+  version: "1.1.0"
+  pattern: "inversion, generator"
 ---
 
 # Requirement Clarification Specifications
@@ -28,7 +32,7 @@ Apply the Inversion & Generator Pattern. Follow this protocol strictly to transl
 
 1. **Load Analysis Framework**:
    - **Always read** the external analysis guide before starting your deduction:
-     [5w1h-framework.md](file:///Users/ben/Projects/neo-skills/skills/neo-clarification/references/5w1h-framework.md)
+     [5w1h-framework.md](references/5w1h-framework.md)
    
 2. **Context Reconstruction (5W1H)**:
    - Map the extracted facts to the 5W1H framework (Who, Where, When, What, Why, How).
@@ -46,7 +50,7 @@ Generate a structured "Requirement Translation and Clarification Report" strictl
 
 1. **Load Output Template**:
    - Read the standard markdown structure from:
-     [clarification-template.md](file:///Users/ben/Projects/neo-skills/skills/neo-clarification/assets/clarification-template.md)
+     [clarification-template.md](assets/clarification-template.md)
 
 2. **Compile the Report**:
    - Fill in the template using Traditional Chinese.
@@ -56,9 +60,9 @@ Generate a structured "Requirement Translation and Clarification Report" strictl
    - **Open Questions**: List between 2 and 10 polite, precise, and constructive clarifying questions.
 
 3. **Self-Validation**:
-   - Proactively validate your report using the non-interactive python script:
+   - With `<SKILL_ROOT>` set to the directory containing this `SKILL.md`, validate your report using the non-interactive python script:
      ```bash
-     uv run skills/neo-clarification/scripts/validate-requirements.py -i <path_to_saved_report>
+     uv run "<SKILL_ROOT>/scripts/validate-requirements.py" -i <path_to_saved_report>
      ```
      *(Or verify mentally that all sections exist and the number of questions is between 2 and 10 before final output).*
 
@@ -68,3 +72,10 @@ Generate a structured "Requirement Translation and Clarification Report" strictl
 
 - **Maintain Empathetic Neutrality**: Acknowledge the user's difficulty, but never agree that the system is "broken" or "a disaster" in the official report. Use neutral, objective descriptions.
 - **Strictly No Guesswork**: Do NOT invent features that the user did not hint at. Ask clarifying questions instead.
+
+---
+
+## 5. References
+
+- [INVEST User Story Criteria — Agile Alliance](https://www.agilealliance.org/glossary/invest/)
+- [Given-When-Then Acceptance Criteria — Agile Alliance](https://www.agilealliance.org/glossary/given-when-then/)

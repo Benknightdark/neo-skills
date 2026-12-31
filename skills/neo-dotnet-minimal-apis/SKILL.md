@@ -4,7 +4,7 @@ description: >
   Use this skill when building, debugging, refactoring, or reviewing ASP.NET Core
   Minimal APIs, lightweight endpoints, route groups, endpoint filters, typed results,
   OpenAPI metadata, or high-performance .NET API services without controllers.
-compatibility: "Supports .NET 6.0 through 11.0 environments. Requires .NET SDK installed locally."
+compatibility: "Supports .NET 7.0 through 11.0 environments. Requires .NET SDK installed locally."
 metadata:
   version: "1.1.0"
   category: "Framework"
@@ -15,7 +15,7 @@ metadata:
 ## Trigger On
 - The user requests to create, debug, refactor, or review .NET Minimal APIs.
 - The project's `Program.cs` contains `WebApplication.CreateBuilder(args)` and is not configured with a Controllers directory.
-- The target framework is .NET 6.0 (LTS) and above.
+- The target framework is .NET 7.0 and above.
 - There is a need to optimize API performance or simplify Web API architecture.
 
 ## Workflow
@@ -36,9 +36,9 @@ metadata:
    - Check whether the generated OpenAPI documentation is complete.
    - Ensure asynchronous operations correctly pass the `CancellationToken`.
 
-## Feature Roadmap (.NET 6 - 11)
+## Feature Roadmap (.NET 7 - 11)
 
-### .NET 6 & 7 (Foundation)
+### .NET 7 (Foundation)
 - **Minimal Hosting**: Simplified startup process and top-level statements.
 - **Route Groups**: Use `MapGroup` to consolidate prefixes and authentication.
 - **Endpoint Filters**: Implement interception logic within Minimal APIs.
@@ -50,7 +50,9 @@ metadata:
 - **HybridCache**: High-performance multi-level caching support.
 - **OpenAPI Improvements**: Better OpenAPI code generation.
 
-### .NET 10 (AOT & Middleware)
+### .NET 10 (AOT, Validation & OpenAPI)
+- **Built-in OpenAPI (`Microsoft.AspNetCore.OpenApi`)**: Default first-party OpenAPI generation (.NET 9–11), replacing Swashbuckle as the template default.
+- **Built-in Validation (`AddValidation()`)**: Native Minimal API parameter/model validation without custom boilerplate filters.
 - **Native AOT Optimization**: AOT-optimized compilation tailored for Minimal APIs.
 - **Enhanced Middleware Patterns**: New middleware designed for lightweight architectures.
 
@@ -72,7 +74,7 @@ metadata:
 - **OpenAPI Configuration**: Provide comprehensive Swagger/OpenAPI configuration suggestions.
 
 ## Validate
-- Ensure the provided code executes correctly in a .NET 6+ environment.
+- Ensure the provided code executes correctly in a .NET 7+ environment.
 - Validate endpoint security (authentication, authorization, Antiforgery).
 - Check if the code complies with high-performance best practices for Minimal APIs (e.g., avoiding closures, reducing allocations).
 
@@ -82,6 +84,7 @@ metadata:
 - [Minimal APIs Overview](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis)
 - [Route groups and filters](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/route-handlers)
 - [Typed responses in Minimal APIs](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/responses)
+- [ASP.NET Core OpenAPI Overview](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview)
 
 ### Internal References
 - [Minimal APIs Coding Style and Naming Conventions](reference/coding-style.md)

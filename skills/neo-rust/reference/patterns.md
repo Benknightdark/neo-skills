@@ -378,3 +378,10 @@ fn example_alloc() {
     println!("{boxed}, len={}", items.len());
 }
 ```
+
+### 17. Per-Function Optimization Hints & `SyncView`
+
+Requires Rust `1.101+`:
+
+* Apply `#[optimize(size)]` on cold error/logging paths, `#[optimize(speed)]` on hot inner routines, or `#[optimize(none)]` when disabling optimization for a specific function (hints take effect during optimized builds with `opt-level > 0`).
+* Use `std`'s stabilized `SyncView` wrapper when concurrent read-oriented access patterns call for a synchronized view abstraction.

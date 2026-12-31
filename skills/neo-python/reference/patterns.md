@@ -1,6 +1,6 @@
-# Modern Python Patterns (3.10 - 3.14)
+# Modern Python Patterns (3.10 - 3.15)
 
-This document lists recommended patterns and best practices for development in Python versions 3.10 through the latest 3.14.
+This document lists recommended patterns and best practices for development in Python versions 3.10 through 3.15.
 
 ## 1. Structural Pattern Matching (3.10+)
 Use `match` statements to handle complex branching logic, data deconstruction, and Guard conditions.
@@ -99,14 +99,40 @@ class Node:
         self.next = node
 ```
 
-## 8. Pathlib Native Operations (3.14+)
-Prefer native copy and move methods built into `pathlib`.
+## 8. Pathlib Native Operations & Zstandard Compression (3.14+)
+Prefer native copy/move methods on `pathlib` and the built-in `compression.zstd` module (PEP 784).
 
 ### Recommended
 ```python
+from compression import zstd
 from pathlib import Path
 
 source = Path("data.json")
-# 3.14+ supports native copy
 source.copy("backup.json")
+compressed = zstd.compress(source.read_bytes())
+```
+
+## 9. Template String Literals / t-strings (3.14+, PEP 750)
+Use `t""` strings with aware libraries to process interpolated values separately from static template text (preventing SQL/HTML injection).
+
+### Recommended
+```python
+user_input = "<script>alert(1)</script>"
+template = t"<p>Hello, {user_input}</p>"
+# Pass `template` to an escaping renderer instead of interpolating raw HTML with f-strings
+```
+
+## 10. Python 3.15 Ergonomics (PEP 810, 814, 661, 798)
+Use lazy imports for fast CLI startup, built-in `frozendict` for immutable configs, `sentinel` for missing-value markers, and comprehension unpacking.
+
+### Recommended
+```python
+lazy import json
+from collections.abc import Iterable
+
+MISSING = sentinel("MISSING")
+DEFAULT_HEADERS = frozendict({"Accept": "application/json"})
+
+def flatten(groups: Iterable[list[int]]) -> list[int]:
+    return [*g for g in groups]  # PEP 798
 ```

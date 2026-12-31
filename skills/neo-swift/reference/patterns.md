@@ -1,6 +1,6 @@
 # Modern Swift Patterns Guide
 
-This document covers recommended architectural and language patterns for Swift 5.0 through 6.0+.
+This document covers recommended architectural and language patterns for Swift 5.0 through 6.4.
 
 ## 1. Structured Concurrency (Swift 5.5+)
 
@@ -83,6 +83,20 @@ struct Message: Sendable {
     let text: String
 }
 ```
+
+### 4.3 Swift Testing (Swift 6.2+ / Xcode 16+)
+Prefer `import Testing` with `@Test` and `#expect` for modern unit tests:
+```swift
+import Testing
+
+@Test func userValidation() {
+    #expect(User(name: "Ada").isValid)
+}
+```
+
+### 4.4 Safe Low-Level Memory & C Interop (Swift 6.2 – 6.3)
+- Use `Span` and `InlineArray` (Swift 6.2+) for bounds-checked, non-allocating memory operations instead of raw unsafe pointers.
+- Use `@c` and `@implementation` (Swift 6.3+) when exposing Swift entry points directly to C headers.
 
 ---
 

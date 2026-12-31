@@ -8,7 +8,7 @@ license: MIT
 compatibility: Requires Python 3.10+ (uv or python3) for git-pr-extractor.py, and Node.js for analyze-slop.js validation.
 metadata:
   author: Ben Knight Dark
-  version: "1.0.0"
+  version: "1.1.0"
   patterns: generator, reviewer, inversion
 ---
 
@@ -29,7 +29,7 @@ metadata:
 ## Workflow Checklist
 
 - [ ] **Step 1 — Perceive (Gather Branch & Repository Context)**: Identify the repository path, source branch (`source branch`), and target branch (`target branch`). If unspecified, prompt the user or detect the current Git state.
-- [ ] **Step 2 — Reason & Load References (Load Templates & Guidelines)**: Read [pr-template.md](file:///Users/ben/projects/neo-skills/skills/neo-pr/references/pr-template.md) for structural standards and de-slop conventions.
+- [ ] **Step 2 — Reason & Load References (Load Templates & Guidelines)**: Read [pr-template.md](references/pr-template.md) for structural standards and de-slop conventions.
 - [ ] **Step 3 — Act: Extract Diff (Fetch Change Record)**: Execute the helper script `git-pr-extractor.py` to retrieve commit logs, file statistics, and diff snippets.
 - [ ] **Step 4 — Act: Generate & De-slop (Produce Concise PR Content)**: Write a Conventional Commits title and bulleted PR description while eliminating all AI tells.
 - [ ] **Step 5 — Verify (Quality Check)**: Verify that the generated title and description adhere to de-slop standards (optionally run `analyze-slop.js` to score density).
@@ -60,9 +60,9 @@ Load relevant design documents based on diff scope:
 
 ### Step 3 — Act: Extract Diff (Fetch Change Record)
 
-Run `git-pr-extractor.py` non-interactively in the target repository directory:
+With `<SKILL_ROOT>` set to the directory containing this `SKILL.md`, run `git-pr-extractor.py` non-interactively in the target repository directory:
 ```bash
-python3 skills/neo-pr/scripts/git-pr-extractor.py --target-branch <target> --source-branch <source>
+python3 "<SKILL_ROOT>/scripts/git-pr-extractor.py" --target-branch <target> --source-branch <source>
 ```
 
 Alternatively, run native Git commands if script execution is unavailable:
@@ -107,8 +107,16 @@ The PR output **must strictly be wrapped in a Markdown code block** (i.e. raw Ma
 ### Step 5 — Verify (Quality Check)
 
 1. Ensure no critical modifications are omitted from the generated title or description.
-2. Run de-slop score check if `skills/neo-stop-slop/scripts/analyze-slop.js` is available:
+2. Run de-slop score check if the `neo-stop-slop` skill is installed (with `<STOP_SLOP_ROOT>` set to its skill directory):
    ```bash
-   node skills/neo-stop-slop/scripts/analyze-slop.js --input "<generated PR description>" --format json
+   node "<STOP_SLOP_ROOT>/scripts/analyze-slop.js" --input "<generated PR description>" --format json
    ```
    Confirm `slopDensityScore` is **under 0.5%** (Grade **A+**).
+
+---
+
+## Official References
+
+- [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+- [GitHub CLI — `gh pr create`](https://cli.github.com/manual/gh_pr_create)
+- [Git Documentation — `git-diff`](https://git-scm.com/docs/git-diff)

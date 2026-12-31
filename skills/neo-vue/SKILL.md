@@ -6,10 +6,10 @@ description: >
   Trigger when the project has *.vue files or the user mentions Vue, Pinia, Composition
   API, Router, reactivity, or component architecture.
 license: MIT
-compatibility: 支援 Vue 3.x (Composition API), Pinia 2.x, Vue Router 4.x, 以及 Vite 與 TypeScript。
+compatibility: 支援 Vue 3.5+（含 Vue 3.6 RC / Vapor Mode 認知）、Pinia 3.x / 4.x、Vue Router 4.x / 5.x、Vite 6–8（Rolldown）與 TypeScript。
 metadata:
   author: Antigravity Team
-  version: "1.1.0"
+  version: "1.2.0"
   pattern: tool-wrapper-reviewer
 ---
 
@@ -18,14 +18,16 @@ metadata:
 本技能為 Agent 提供 Vue 3 (Composition API) 與 Pinia 狀態管理的開發與審查指南。它協助產出符合 Vue Style Guide 優先級 A/B 規則的程式碼，避開常見響應式陷阱，並生成一致、強型別的單一檔案元件（SFC）。
 
 ## Gotchas
-*   **解構 reactive 物件導致響應性丟失**：禁止直接解構 `props` 或由 `reactive()` 定義的物件（例如：`const { name } = props` 或 `const { x } = state`），這會徹底失去 Vue 響應式追蹤！
-    *   **防錯機制**：必須使用 `toRefs(props)` 或 `toRef(props, 'name')` 來保持其響應性。
+*   **解構 `reactive()` 物件導致響應性丟失**：禁止直接解構由 `reactive()` 定義的物件（例如：`const { x } = state`），這會徹底失去 Vue 響應式追蹤！
+    *   **防錯機制**：對 `reactive()` 物件必須使用 `toRefs(state)` 或 `toRef(state, 'x')`。
+    *   **Vue 3.5+ Props 例外**：`const { title, count = 0 } = defineProps<...>()`（**Reactive Props Destructure**）在 Vue 3.5+ **預設啟用且具響應性**；但若要將解構後的 prop 傳入 `watch()` 或 composable，必須包成 getter（`() => title`）。在 Vue <= 3.4 專案仍需使用 `toRefs(props)` 與 `withDefaults()`。
 *   **解構 Pinia Store 導致狀態響應性丟失**：直接解構 Pinia store 的 state（如 `const { user } = useAuthStore()`）會使 state 失去雙向響應！
     *   **防錯機制**：必須使用 `storeToRefs(store)` 來解構 state；而 action 則可以直接正常解構。
 *   **v-model 手動繁瑣綁定**：在 Vue 3.4 之前，自定義雙向綁定需要手動宣告 `modelValue` 屬性並觸發 `update:modelValue` 事件，容易寫錯。
     *   **防錯機制**：在 Vue 3.4+ 專案中，優先使用 `defineModel()` 巨集宣告雙向綁定，降低屬性與事件不一致的風險。
 *   **v-if 與 v-for 在同一節點混用**：在 Vue 3 中，`v-if` 的優先級高於 `v-for`，這意味著 `v-if` 的條件判斷**無法**存取到 `v-for` 迴圈中的變數，會直接導致編譯或執行期報錯！
     *   **防錯機制**：永遠使用 `<template>` 標籤包裹 `v-for`，再於內部子節點使用 `v-if`，或者預先使用 `computed` 計算屬性對陣列進行過濾。
+*   **生態系版本差異（2026）**：**Pinia 4** 已移除 Vue 2 與舊版棄用 API；**Vue Router 5** 為最新穩定主版；**Vite 8** 原生整合 **Rolldown**（Rust 打包器）；**Vue 3.6（目前 RC 階段）** 導入 `alien-signals` 響應式核心與選用式 Vapor Mode，正式專案請先以 Vue 3.5.x 穩定版為基準並標註 RC 差異。
 
 ## Workflow Checklist
 Progress:
@@ -80,20 +82,21 @@ Progress:
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 
-// 1. 定義屬性與事件 (Props, Emits, Models)
-const props = defineProps<{
+// 1. 定義屬性與事件 (Vue 3.5+ Reactive Props Destructure 與簡寫 emits)
+const { title, initialCount = 0 } = defineProps<{
   title: string;
+  initialCount?: number;
 }>();
 
 const emit = defineEmits<{
-  (e: 'change', value: string): void;
+  change: [value: string];
 }>();
 
 // Vue 3.4+ 雙向綁定巨集
 const modelValue = defineModel<string>();
 
 // 2. 狀態定義 (State)
-const count = ref(0);
+const count = ref(initialCount);
 
 // 3. 計算屬性 (Computed)
 const doubleCount = computed(() => count.value * 2);
@@ -112,3 +115,14 @@ function handleAction() {
 }
 </style>
 ```
+
+---
+
+## Documentation
+
+### Official References
+- [Vue 3 Official Guide](https://vuejs.org/guide/introduction.html)
+- [Vue 3 Style Guide](https://vuejs.org/style-guide/)
+- [Pinia Documentation](https://pinia.vuejs.org/)
+- [Vue Router Documentation](https://router.vuejs.org/)
+- [Vite Guide](https://vite.dev/guide/)

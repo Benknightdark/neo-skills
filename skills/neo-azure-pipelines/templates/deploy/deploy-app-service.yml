@@ -8,7 +8,7 @@
 # ==============================================================================
 
 parameters:
-  # Azure Service Connection Name
+  # Azure Service Connection Name (prefer Workload Identity Federation over legacy secrets)
   - name: azureSubscription
     type: string
 

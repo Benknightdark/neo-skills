@@ -1,6 +1,6 @@
 # .NET Minimal APIs Modern Patterns
 
-This document introduces recommended development patterns in the Minimal APIs domain for .NET 6 to 11+.
+This document introduces recommended development patterns in the Minimal APIs domain for .NET 7 to 11+.
 
 ## 1. Architectural Patterns
 

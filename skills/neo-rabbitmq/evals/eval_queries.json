@@ -1,6 +1,6 @@
 [
   {
-    "query": "Using language-neutral RabbitMQ 4.3 concepts, design the Exchange, Binding, Queue, confirmation, and retry topology for order events.",
+    "query": "Using language-neutral RabbitMQ 4.4 concepts, design the Exchange, Binding, Queue, confirmation, and retry topology for order events.",
     "should_trigger": true
   },
   {
@@ -16,7 +16,7 @@
     "should_trigger": true
   },
   {
-    "query": "Plan TLS, Virtual Host, least privilege, Management, and CLI administration for a RabbitMQ 4.3 cluster.",
+    "query": "Plan TLS, Virtual Host, least privilege, Management, and CLI administration for a RabbitMQ 4.4 cluster.",
     "should_trigger": true
   },
   {

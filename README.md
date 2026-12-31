@@ -51,18 +51,18 @@
 | .NET | `neo-dotnet-mvc` | 建置或審查 ASP.NET Core MVC、Razor views、ViewModels、Tag Helpers、View Components 與 SSR workflows。 |
 | .NET | `neo-dotnet-tag-helper` | 設計、實作或審查 ASP.NET Core custom Tag Helpers、TagBuilder、強型別屬性與 `ProcessAsync`。 |
 | .NET | `neo-dotnet-ef-core` | 處理 EF Core models、DbContext、migrations、LINQ、change tracking、provider 與 data access review。 |
-| JavaScript | `neo-javascript` | 撰寫、審查、除錯或現代化 browser、Node.js 或 pure JS 程式碼與 ESM/CJS、async、DOM/runtime 問題。 |
-| Python | `neo-python` | 撰寫、審查、除錯或架構 Python 3.10+ 程式碼、型別、dataclasses、async、測試與可維護性。 |
-| Python | `neo-python-manager` | 判斷 uv、Poetry、venv 或 pip，安裝/更新依賴、同步虛擬環境或診斷 lock file。 |
-| Rust | `neo-rust` | 撰寫、重構、除錯或審查 Rust、Cargo、ownership、borrowing、lifetime、Result/Option、unsafe 或效能問題。 |
-| Swift | `neo-swift` | 撰寫、審查、除錯或現代化 Swift、structured concurrency、memory safety、protocols/generics 與 SwiftUI integration。 |
-| SwiftUI | `neo-swift-ui` | 建置、重構或審查 SwiftUI apps/views、NavigationStack、Observation/state flow、previews、accessibility 與效能。 |
-| TypeScript | `neo-typescript` | 處理 TypeScript、tsconfig、strict mode、泛型、conditional/mapped/template literal types、ESM/CJS 與 runtime boundaries。 |
-| Vue | `neo-vue` | 建置、除錯、重構或審查 Vue 3、SFC、Composition API、Pinia、Vue Router、Vite 與 Vue+TypeScript。 |
+| JavaScript | `neo-javascript` | 撰寫、審查、除錯或現代化 browser、Node.js（含 22/24/26 LTS）或 pure JS（ES6–ES2026+）程式碼與 ESM/CJS、async、DOM/runtime 問題。 |
+| Python | `neo-python` | 撰寫、審查、除錯或架構 Python 3.10–3.15 程式碼、型別、dataclasses、async、測試與可維護性。 |
+| Python | `neo-python-manager` | 判斷 uv（含 PEP 735）、Poetry 2.x（PEP 621）、venv 或 pip，安裝/更新依賴、同步虛擬環境或診斷 lock file。 |
+| Rust | `neo-rust` | 撰寫、重構、除錯或審查 Rust（2021/2024 Edition，最高 1.101+）、Cargo、ownership、borrowing、lifetime、Result/Option、unsafe 或效能問題。 |
+| Swift | `neo-swift` | 撰寫、審查、除錯或現代化 Swift 5.5–6.4、structured concurrency、Swift Testing、`Span`/記憶體安全與跨平台工具鏈。 |
+| SwiftUI | `neo-swift-ui` | 建置、重構或審查 SwiftUI apps/views（iOS 16–26/27 Liquid Glass）、NavigationStack、Observation/state flow、previews、accessibility 與效能。 |
+| TypeScript | `neo-typescript` | 處理 TypeScript（5.5–7.1，`--erasableSyntaxOnly` / 原生編譯器）、tsconfig、strict mode、泛型、conditional/mapped/template literal types、ESM/CJS 與 runtime boundaries。 |
+| Vue | `neo-vue` | 建置、除錯、重構或審查 Vue 3.5+（含 3.6 RC 認知）、SFC、Composition API、Pinia 3/4、Vue Router 4/5、Vite 6–8（Rolldown）與 Vue+TypeScript。 |
 | Agent 架構 | `neo-sub-agent` | 設計、建立、審查或轉換 sub-agent、custom agent、worker/reviewer/planner agent 或 multi-agent workflow。 |
 | 技能開發 | `generate-skill` | 建立、更新、審查或最佳化 Agent Skill，包括規格、觸發描述、延伸資源、評估資料和設計模式。 |
 | 可觀測性 | `neo-opentelemetry` | 解釋 OpenTelemetry 概念、規劃或審查 Collector 架構與設定、處理維運排障、安全、零程式 instrumentation 及相容性遷移。 |
-| queue | `neo-rabbitmq` | 以 RabbitMQ 4.3 為預設，提供語言中立的訊息拓撲、Broker 營運、監控排障與效能優化指引。 |
+| queue | `neo-rabbitmq` | 以 RabbitMQ 4.4（相容 4.3）為預設，提供語言中立的訊息拓撲、Broker 營運、監控排障與效能優化指引。 |
 | BDD | `neo-bdd` | 當使用者明確要求使用 BDD（Behaviour-Driven Development）時，協助進行 Example Mapping、撰寫 Gherkin `.feature` 規格，或以 JavaScript (`@cucumber/cucumber`) 實作與審查驗收測試。 |
 | 資安審核 | `neo-mas-app-audit` | 僅當使用者明確要求依《行動應用 App 基本資安檢測基準 V4.0》審核自開發 App 時觸發；調用前自動檢查官網基準更新，並回傳固定 6 章節審核報告。 |
 | 文字潤飾 | `neo-stop-slop` | 去除繁中或英文中的 AI 腔、贅詞和公式化句式，適用於文件、註解、commit message 和 PR 說明。 |

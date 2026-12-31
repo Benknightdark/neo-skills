@@ -50,3 +50,8 @@ func content() -> some View {
 **Problem**: Still using `NavigationView` in iOS 16+ projects.
 **Impact**: Lacks support for modern data-driven navigation.
 **Recommendation**: Fully migrate to `NavigationStack` and `NavigationPath`.
+
+## 7. Overusing Liquid Glass or Blocking System Toolbars (iOS 26+)
+**Problem**: Applying `.glassEffect()` across primary content rows/cards, or forcing opaque custom backgrounds onto `Toolbar` / `TabView`.
+**Impact**: Reduces legibility and breaks dynamic refraction and edge-to-edge scrolling behavior.
+**Recommendation**: Reserve Liquid Glass for floating navigation and interactive controls, and rely on standard system container materials.

@@ -28,9 +28,9 @@ Used for **internal, local, or private members**.
 - **File name matching**: The file name must match the primary type name (e.g., `CustomerService.cs` should contain `class CustomerService`).
 - **Single Responsibility**: In principle, **one file should define only one type** (Class, Interface, Enum) to facilitate version control and code search.
 - **Namespace**:
-  - Prioritize **File-scoped Namespace** (C# 10+) to reduce indentation levels:
+  - Prioritize **File-scoped Namespace** to reduce indentation levels:
     ```csharp
-    namespace MyProject.Services; // Recommended (C# 10+)
+    namespace MyProject.Services; // Recommended
     ```
 
 ---

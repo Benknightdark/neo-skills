@@ -5,9 +5,9 @@ description: >
   or views for iOS 16+ and related Apple platforms. Trigger for NavigationStack,
   Observation/state flow, view composition, previews, performance, accessibility,
   and SwiftUI architecture.
-compatibility: "Requires iOS 16.0+, Swift 5.0+. Adaptive to modern iOS, iPadOS, and macOS SwiftUI development."
+compatibility: "Supports iOS 16+ through iOS 26/27 (and unified Apple OS 26+ releases on iPadOS/macOS) with Swift 5.9–6.4."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: "UI Framework"
 ---
 
@@ -50,9 +50,15 @@ metadata:
 - **Advanced Layouts**: `Grid`, `ViewThatFits`, and `Layout` protocol.
 - **Swift Charts**: Native data visualization framework.
 
-### iOS 18.0+ (Latest Features)
-- **SwiftUI Animations**: New phase-based and keyframe-based animation APIs.
-- **Interaction Enhancements**: Improved Scroll View controls and gesture handling.
+### iOS 18.0 (Animations, Macros & Controls)
+- **SwiftUI Animations**: Phase-based and keyframe-based animation APIs.
+- **Developer Ergonomics**: `@Entry` macro for custom `EnvironmentValues`, `@Previewable` macro for interactive `#Preview` state.
+- **Navigation & Scroll**: `Tab` / `TabSection`, `ScrollPosition`, and `onScrollGeometryChange`.
+
+### iOS 26 / iOS 27 (Liquid Glass Design Language)
+- **Automatic Container Adoption**: Standard `NavigationStack`, `TabView`, `Toolbar`, and sheets automatically adopt Liquid Glass when built with the latest SDKs; avoid adding opaque custom backgrounds that block refraction or edge-scrolling.
+- **Custom Glass Surfaces**: `.glassEffect(_:in:)` with `Glass` variants (`.regular`, `.clear`, `.identity`), `.interactive(_:)`, and `.tint(_:)`.
+- **Morphing & Edge Effects**: `GlassEffectContainer` for fluid morphing control groups, `.backgroundExtensionEffect()` for edge-to-edge headers/media, and `\.appearsActive` environment responsiveness.
 
 ## Coding Standards
 - **Declarative Style**: Keep the view tree structure clear and avoid writing complex logic within `body`.
@@ -73,7 +79,10 @@ metadata:
 ## Documentation
 ### Official References
 - [SwiftUI Documentation](https://developer.apple.com/documentation/swiftui/)
+- [SwiftUI Updates](https://developer.apple.com/documentation/updates/swiftui)
+- [Observation Framework](https://developer.apple.com/documentation/observation)
 - [Human Interface Guidelines (Layout)](https://developer.apple.com/design/human-interface-guidelines/layout)
+- [Human Interface Guidelines (Materials)](https://developer.apple.com/design/human-interface-guidelines/materials)
 
 ### Internal References
 - [SwiftUI Coding Style and Naming Conventions](reference/coding-style.md)

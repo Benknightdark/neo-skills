@@ -4,7 +4,7 @@ description: >
   Use this skill when building, debugging, refactoring, or reviewing controller-based
   ASP.NET Core Web APIs, including ControllerBase, ActionResult<T>, Problem Details,
   API versioning, global exception handling, DTOs, and OpenAPI behavior.
-compatibility: "Supports .NET 6.0 through 11.0 environments. Requires .NET SDK installed locally."
+compatibility: "Supports .NET 7.0 through 11.0 environments. Requires .NET SDK installed locally."
 metadata:
   version: "1.1.0"
   category: "Framework"
@@ -15,7 +15,7 @@ metadata:
 ## Trigger On
 - The user requests to create, debug, refactor, or review ASP.NET Core Web APIs.
 - The project contains a `Controllers` directory and inherits from `ControllerBase`.
-- The target framework is .NET 6.0 (LTS) and above.
+- The target framework is .NET 7.0 and above.
 - There is a need for API code modernization (e.g., migrating from Middleware exception handling to .NET 8+ `IExceptionHandler`).
 
 ## Workflow
@@ -36,9 +36,9 @@ metadata:
    - Check NRT (Nullable Reference Types) safety.
    - Ensure asynchronous operations correctly pass down `CancellationToken`.
 
-## Feature Roadmap (.NET 6 - 11)
+## Feature Roadmap (.NET 7 - 11)
 
-### .NET 6 & 7 (Foundation)
+### .NET 7 (Foundation)
 - **Controllers Architecture**: Traditional controller patterns and attribute routing.
 - **Problem Details**: Unified error response standards.
 - **Output Caching**: High-performance server-side caching.
@@ -72,8 +72,8 @@ metadata:
 - **Security Recommendations**: Provide security suggestions regarding Problem Details and exception handling.
 
 ## Validate
-- Ensure the code complies with C# 10+ modern syntax standards.
-- Validate endpoints correctly return error formats compliant with RFC 7807.
+- Ensure the code complies with C# 11+ modern syntax standards.
+- Validate endpoints correctly return error formats compliant with RFC 9457 (which supersedes RFC 7807).
 - Confirm the code has no resource leaks in the tested environment (correct use of `using` and async).
 
 ## Documentation
@@ -82,6 +82,8 @@ metadata:
 - [ASP.NET Core Web API Overview](https://learn.microsoft.com/en-us/aspnet/core/web-api/)
 - [Handle errors in ASP.NET Core web APIs (Problem Details)](https://learn.microsoft.com/en-us/aspnet/core/web-api/handle-errors)
 - [Controller action return types in ASP.NET Core web API](https://learn.microsoft.com/en-us/aspnet/core/web-api/action-return-types)
+- [ASP.NET Core OpenAPI Overview](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview)
+- [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457)
 
 ### Internal References
 - [Web API Coding Style and Naming Conventions](reference/coding-style.md)

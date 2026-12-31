@@ -136,3 +136,4 @@ This pattern is justified by identified needs such as network isolation, host te
 - [Gateway deployment pattern](https://opentelemetry.io/docs/collector/deploy/gateway/)
 - [Agent-to-gateway deployment pattern](https://opentelemetry.io/docs/collector/deploy/other/agent-to-gateway/)
 - [No Collector](https://opentelemetry.io/docs/collector/deploy/other/no-collector/)
+- [Declarative Configuration Specification (`file_format`)](https://opentelemetry.io/docs/specs/otel/configuration/)

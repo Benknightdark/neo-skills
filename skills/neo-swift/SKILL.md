@@ -5,9 +5,9 @@ description: >
   iOS, macOS, server-side Swift, or shared packages. Trigger for Swift 5+ language
   features, structured concurrency, memory safety, protocols/generics, SwiftUI
   integration, and performance-sensitive code.
-compatibility: "Supports Swift 5.0 through 6.0+. Adaptive to iOS, macOS, and Server-side Swift environments."
+compatibility: "Supports Swift 5.5 through 6.4 (with Swift 5.0+ legacy compatibility). Adaptive to Apple platforms, Linux, Windows, Android, Wasm, and Server-side Swift."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: "Language"
 ---
 
@@ -37,7 +37,7 @@ metadata:
    - Verify Swift 6 concurrency safety (data race detection).
    - Ensure naming conventions follow the standard `lowercamelCase` for members and `PascalCase` for types.
 
-## Feature Roadmap (Swift 5.0 - 6+)
+## Feature Roadmap (Swift 5.0 - 6.4)
 
 ### Swift 5.0 - 5.4 (Foundation)
 - **Result Type**: Standardized error handling.
@@ -51,10 +51,15 @@ metadata:
 - **Distributed Actors**: Communicating across processes.
 - **Non-copyable Types**: Explicit control over object ownership.
 
-### Swift 6+ (Safety & Performance)
+### Swift 6.0 - 6.1 (Strict Concurrency Foundation)
 - **Full Data Isolation**: Compile-time data race prevention.
-- **Typed Throws**: Explicitly defining error types.
+- **Typed Throws**: Explicitly defining error types (`throws(MyError)`).
 - **Embedded Swift**: Running Swift on restricted environments.
+
+### Swift 6.2 - 6.4 (Modern Ergonomics & Cross-Platform Tooling)
+- **Swift 6.2**: Approachable Concurrency (smoother actor isolation and task handoffs), safe non-allocating low-level types (`Span`, `InlineArray`), and **Swift Testing** (`import Testing`, `@Test`, `#expect`).
+- **Swift 6.3**: `@c` and `@implementation` attributes for C interoperability, official Swift SDK for Android, and expanded Embedded Swift support.
+- **Swift 6.4**: **Swift Build** as the default SwiftPM build system, `swift-subprocess` 1.0, major Wasm / `JavaScriptKit` performance improvements, and path-based debug info.
 
 ## Coding Standards
 - **Conciseness**: Use trailing closures and shorthand argument names where appropriate.
@@ -76,6 +81,9 @@ metadata:
 ### Official References
 - [Swift API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/)
 - [The Swift Programming Language Guide](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)
+- [Swift 6 Migration Guide](https://www.swift.org/migration/documentation/migrationguide/)
+- [Swift.org Official Blog & Releases](https://www.swift.org/blog/)
+- [Swift Testing Documentation](https://developer.apple.com/documentation/testing)
 
 ### Internal References
 - [Swift Coding Style and Naming Conventions](reference/coding-style.md)

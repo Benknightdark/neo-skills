@@ -3,20 +3,20 @@ name: neo-rust
 description: >
   Use this skill when writing, refactoring, debugging, modernizing, or auditing Rust
   code. Trigger for .rs files, Cargo projects, Rust 2024 Edition or version-specific
-  features (up to Rust 1.100+), ownership/borrowing/lifetime issues, Result/Option
+  features (up to Rust 1.101+), ownership/borrowing/lifetime issues, Result/Option
   error handling, async closures, unnecessary clone/performance work, unsafe code
   review, or modern Rust architecture.
 license: MIT
-compatibility: "Supports Rust 2021 and 2024 Editions (Rust 1.75 through 1.100+). Requires Rust toolchain (rustc, cargo, clippy, rustfmt) installed."
+compatibility: "Supports Rust 2021 and 2024 Editions (Rust 1.75 through 1.101+). Requires Rust toolchain (rustc, cargo, clippy, rustfmt) installed."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   pattern: tool-wrapper, reviewer
   domain: rust
 ---
 
 # Neo Rust Expert
 
-Write safe, maintainable, and idiomatic Rust code (targeting Rust 2021 / 2024 Editions through **Rust 1.100+**) by leveraging the type system, ownership boundaries, and modern language/Cargo conventions.
+Write safe, maintainable, and idiomatic Rust code (targeting Rust 2021 / 2024 Editions through **Rust 1.101+**) by leveraging the type system, ownership boundaries, and modern language/Cargo conventions.
 
 ## Gotchas
 
@@ -26,12 +26,13 @@ Write safe, maintainable, and idiomatic Rust code (targeting Rust 2021 / 2024 Ed
 * **Edition 2024 Unsafe Env & FFI**: In Rust 2024 Edition (1.85+), `std::env::set_var` / `remove_var` are `unsafe` (multi-threaded data races), and FFI requires `unsafe extern` blocks plus `#[unsafe(no_mangle | export_name | link_section)]`. Prefer config injection or `Command::env` for child processes.
 * **Edition 2024 RPIT Capture & `#[expect]`**: Return-position `impl Trait` (`-> impl Trait`) captures all in-scope lifetimes by default in Edition 2024—use `+ use<'a, T>` to restrict captures. Prefer `#[expect(lint, reason = "...")]` over `#[allow(lint)]` so obsolete suppressions surface as warnings.
 
-## Feature Roadmap (Rust 1.85 / 2024 Edition – 1.100.0)
+## Feature Roadmap (Rust 1.85 / 2024 Edition – 1.101.0)
 
 * **Rust 1.85 & 2024 Edition**: Native async closures (`async || {}`, `AsyncFn*`), RPIT `use<..>` precise capturing, `Future`/`IntoFuture` in prelude, narrower `if let`/tail temporary scopes, `unsafe extern` & `#[unsafe(...)]`, MSRV-aware Cargo resolver.
 * **Rust 1.86 – 1.93**: Trait upcasting (`&dyn Subtrait` -> `&dyn Supertrait`), `slice`/`HashMap::get_disjoint_mut`, `std::io::pipe`, `let` chains (`if let ... && let ...`), `#[unsafe(naked)]`, const generic `_` inference, `mismatched_lifetime_syntaxes` lint, `cargo publish --workspace`.
 * **Rust 1.94 – 1.99**: `slice::array_windows::<N>()`, Cargo config `include` & TOML 1.1, `cfg_select!` macro, `if let` match guards, `Copy` range types (`core::range::*`), `assert_matches!`, default `v0` symbol mangling, `Layout::for_value_raw` & `extern "C"` variadics.
 * **Rust 1.100.0**: Stabilized Never Type (`!`), `std::alloc::Allocator` (`Box::new_in`, `Vec::new_in`), `std::mem::DropGuard` (`new`, `dismiss`), `bool::toggle` / `Vec::from_fn` / `str::trim_prefix`, Cargo `min-publish-age` & `cargo::unused_dependencies`.
+* **Rust 1.101.0**: Per-function optimization hints (`#[optimize(size)]`, `#[optimize(speed)]`, `#[optimize(none)]`), Cargo configurable default profiles (`build.profile`, `install.profile`), stable `trim-paths = "object"`, system Git CLI default for remote Git dependencies, and `std` `SyncView`.
 
 ## Workflow
 
@@ -106,6 +107,6 @@ Write safe, maintainable, and idiomatic Rust code (targeting Rust 2021 / 2024 Ed
 - [Tokio Async Runtime & Sync Documentation](https://docs.rs/tokio/latest/tokio/)
 
 ### Internal References
-- [Rust Design Patterns & Modern 1.85–1.100+ Idioms](reference/patterns.md)
+- [Rust Design Patterns & Modern 1.85–1.101+ Idioms](reference/patterns.md)
 - [Rust Anti-Patterns, Hazards & Modernization Fixes](reference/anti-patterns.md)
 - [Rust Coding Style, Toolchain & Cargo Standards](reference/coding-style.md)

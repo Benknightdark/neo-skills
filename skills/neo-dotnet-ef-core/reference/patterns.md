@@ -1,10 +1,10 @@
 # EF Core Modern Patterns
 
-This document introduces recommended development patterns in the Entity Framework Core domain for .NET 6 to 11+.
+This document introduces recommended development patterns in the Entity Framework Core domain for .NET 7 to 11+.
 
 ## 1. Advanced Query Patterns
 
-### 1.1 Split Queries (.NET 6+)
+### 1.1 Split Queries
 **Recommendation**: When dealing with complex relationships involving multiple `Include()`s, use `.AsSplitQuery()` to avoid the performance explosion caused by the "Cartesian product".
 
 ### 1.2 Compiled Queries

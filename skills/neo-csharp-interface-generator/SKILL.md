@@ -6,8 +6,9 @@ description: >
   or non-public members, enforcing getter-only properties, and safely creating,
   appending, or replacing interface blocks.
 compatibility: "Supports C# 12 through 15 and .NET 10.0/11.0."
+license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   category: "Core"
 ---
 
@@ -25,7 +26,8 @@ metadata:
 1. **Interface Generation Logic**:
    - **Naming Convention**: The Interface name must be the Class name prefixed with `I`.
    - **Property Filtering**:
-     - **Keep only** simple properties.
+     - **Keep only** simple properties (including `public` primary-constructor properties on `record` types; omit `required` modifiers on the generated interface unless explicitly requested).
+     - Preserve nullable reference type annotations (`?`) accurately.
      - **Strictly prohibit** properties containing the `virtual` modifier.
      - **Getter Only**: All properties in the interface MUST only have a `get;` accessor. No `set;` or `init;` is allowed.
      - Include only `public` members.
@@ -45,3 +47,7 @@ metadata:
    - Based on the user's response, perform `read_file` (if the file exists) -> logical replacement -> `write_file`.
    - Inform the user of the result (created, appended, or overwritten).
 4. **Output Language**: The final output to the user must be in **Traditional Chinese (Taiwan)**.
+
+## Official References
+- [Interfaces — C# Reference](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface)
+- [What's new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15)

@@ -25,6 +25,13 @@ This document serves as the foundational guide for the `neo-typescript` skill, c
     const req = { url: "https://example.com", method: "GET" } as const;
     // req.method is strictly typed as "GET"
     ```
+*   **`satisfies` Operator (TS 4.9+)**: Validates that an expression conforms to a type *without* widening or losing the literal inference of individual properties:
+    ```ts
+    const routes = {
+      home: "/",
+      users: "/users",
+    } satisfies Record<string, `/${string}`>;
+    ```
 
 ---
 
@@ -39,13 +46,14 @@ Type narrowing is the control flow analysis where the compiler traces program pa
 *   `in` guard: Checks if a property exists on an object. Note that optional properties will still appear in both branches after narrowing.
 *   `instanceof` guard: Checks instance constructors.
 
-### User-Defined Type Predicates:
+### User-Defined & Inferred Type Predicates:
 To encapsulate narrowing logic in helper functions, declare the return type as `parameterName is Type`:
 ```ts
 function isFish(pet: Fish | Bird): pet is Fish {
   return (pet as Fish).swim !== undefined;
 }
 ```
+Since TypeScript 5.5, simple boolean filter callbacks (e.g., `items.filter(x => x !== undefined)`) automatically infer type predicates without manual annotations.
 
 ### Discriminated Unions & Exhaustiveness Checking:
 Use a shared literal tag property (e.g., `kind`) across union members and perform exhaustiveness checking in `switch` blocks using `never` to ensure compiler warnings are raised when new members are added to the union:
@@ -70,6 +78,6 @@ const _exhaustiveCheck: never = shape;
 
 ## 5. Classes & Nominal Simulation Basics (Classes)
 
-*   **Parameter Properties**: Suffixing constructor arguments with access modifiers (like `public readonly x`) automatically declares them as instance fields and performs initialization, eliminating boilerplate code.
+*   **Parameter Properties**: Suffixing constructor arguments with access modifiers (like `public readonly x`) automatically declares them as instance fields and performs initialization, eliminating boilerplate code. *Caveat*: parameter properties emit runtime JS and are rejected under `--erasableSyntaxOnly` (TS 5.8+) and Node.js type stripping—use explicit field declarations when targeting those modes.
 *   **this Parameter Annotation**: Declaring the first parameter as `this: ClassName` statically binds the call context, preventing runtime bugs when methods are assigned to variables and lose their `this` context.
 *   **Nominal Simulation**: Structural typing only compares instance member shapes. However, if a class contains `private` or `protected` members, assignment compatibility strictly requires those members to originate from **"the exact same class declaration inheritance tree"**. Classes with identical shapes but different roots are rejected, simulating nominal safety.

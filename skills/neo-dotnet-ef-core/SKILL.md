@@ -4,7 +4,7 @@ description: >
   Use this skill when the task involves Entity Framework Core models, DbContext,
   migrations, LINQ queries, change tracking, database providers, performance tuning,
   or data access review in .NET projects.
-compatibility: "Supports .NET 6.0 through 11.0 environments. Compatible with SQL Server, PostgreSQL, MySQL, and SQLite."
+compatibility: "Supports .NET 7.0 through 11.0 environments. Compatible with SQL Server, PostgreSQL, MySQL, and SQLite."
 metadata:
   version: "1.1.0"
   category: "Framework"
@@ -36,9 +36,9 @@ metadata:
    - Validate concurrency conflict handling logic.
    - Ensure all database accesses follow asynchronous patterns.
 
-## Feature Roadmap (.NET 6 - 11)
+## Feature Roadmap (.NET 7 - 11)
 
-### .NET 6 & 7 (Foundation)
+### .NET 7 (Foundation)
 - **Split Queries**: Solve the Cartesian product problem.
 - **Bulk Operations**: Use `ExecuteUpdate/Delete` for high-performance updates.
 - **JSON Columns**: Built-in JSON mapping support.
@@ -50,7 +50,9 @@ metadata:
 - **Auto-compiled Queries**: Further optimize the query compilation process.
 - **Complex Types**: Better support for Value Objects.
 
-### .NET 10 (Interceptors & AOT)
+### .NET 10 (LTS: Querying, Interceptors & AOT)
+- **LINQ Join & Filter Upgrades**: Native `LeftJoin` / `RightJoin` translation and Named Query Filters.
+- **Non-Expression `ExecuteUpdate`**: Simpler lambda-based bulk updates without building expression trees manually.
 - **Advanced Interceptors**: More query lifecycle hooks.
 - **Optimized AOT Support**: AOT pre-compilation optimization for cloud-native environments.
 
@@ -82,6 +84,7 @@ metadata:
 - [Entity Framework Core Overview](https://learn.microsoft.com/en-us/ef/core/)
 - [Performance Optimization in EF Core](https://learn.microsoft.com/en-us/ef/core/performance/)
 - [Supported Database Providers](https://learn.microsoft.com/en-us/ef/core/providers/)
+- [Migrations Overview](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
 
 ### Internal References
 - [EF Core Coding Style and Naming Conventions](reference/coding-style.md)

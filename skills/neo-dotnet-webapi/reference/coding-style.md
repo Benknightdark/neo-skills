@@ -44,4 +44,4 @@ This guide is based on industry standards for ASP.NET Core Web API, aiming to im
 ## 5. File Organization and Namespaces
 
 - **Vertical Slicing**: For large projects, it is recommended to organize folders by feature domain instead of the traditional Controllers/Models/Services layering.
-- **File-scoped Namespace**: Always use File-scoped Namespaces (C# 10+).
+- **File-scoped Namespace**: Always use File-scoped Namespaces.

@@ -5,9 +5,9 @@ description: >
   browser, Node.js, and pure JS projects. Trigger for ES module/CommonJS issues,
   async patterns, functional array/set/iterator code, DOM/runtime behavior, or
   version-aware ECMAScript syntax.
-compatibility: "Supports ES6 (ES2015) through ES2025 and Stage 3+ proposals. Adaptive to modern browser environments and pure JS runtimes."
+compatibility: "Supports ES6 (ES2015) through ES2026 (17th Edition), Stage 4 features, modern browsers, and Node.js 22/24/26 LTS."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: "Core"
 ---
 
@@ -22,7 +22,7 @@ metadata:
 
 ## Workflow
 1. **Perceive (Environment Awareness):**
-   - Inspect ESLint / Biome configuration to identify the project's `ecmaVersion` and coding conventions.
+   - Inspect ESLint / Biome configuration and `package.json` (`type`, `engines.node`) to identify the project's `ecmaVersion`, runtime version (e.g., Node.js 22/24/26 LTS), and coding conventions.
    - Determine runtime target: browser (check for DOM APIs, bundler config like `vite.config.js`, `webpack.config.js`).
    - Detect JavaScript embedded in HTML (`*.html`) or Razor views (`*.cshtml`): identify inline `<script>` blocks and external `<script src="...">` references. For `.cshtml` files, note the interplay with Razor syntax (`@` directives, `@section Scripts`).
    - Identify the effective ES version upper limit based on the runtime/transpiler configuration (e.g., Babel targets, TypeScript `target`, browserslist). For inline scripts without a build pipeline, default to the browser's native ES support.
@@ -42,7 +42,7 @@ metadata:
    - Ensure code avoids common security pitfalls (no `eval()`, no prototype pollution, no `innerHTML` with unsanitized input).
    - Verify naming conventions follow community standards (camelCase for variables/functions, PascalCase for classes).
 
-## Feature Roadmap (ES6 - ES2025+)
+## Feature Roadmap (ES6 - ES2026+)
 
 ### ES6 & ES2016-ES2019 (Origin)
 - **Arrow Functions:** `(a, b) => a + b` concise function syntax with lexical `this` binding.
@@ -89,18 +89,31 @@ metadata:
 - **Immutable Array Methods:** `toSorted()`, `toReversed()`, `toSpliced()`, `with()` — return new arrays without mutation.
 - **`Array.findLast()` / `findLastIndex()`:** Search arrays from the end.
 
-### ES2024 & ES2025+ (Version-Specific Features)
-- **`Promise.withResolvers()`:** Destructure `{ promise, resolve, reject }` for cleaner deferred patterns.
-- **`Object.groupBy()` / `Map.groupBy()`:** Group array elements by a classifier function.
-- **Set Methods:** `union()`, `intersection()`, `difference()`, `symmetricDifference()`, `isSubsetOf()`, `isSupersetOf()`, `isDisjointFrom()`.
-- **Iterator Helpers:** `.map()`, `.filter()`, `.take()`, `.drop()`, `.flatMap()`, `.toArray()` on iterators.
-- **`RegExp.escape()`:** Safely escape special characters for use in RegExp construction.
-- **Import Attributes:** `import data from './data.json' with { type: 'json' }`.
+### ES2024 & ES2025 (16th Edition)
+- **`Promise.withResolvers()` (ES2024):** Destructure `{ promise, resolve, reject }` for cleaner deferred patterns.
+- **`Object.groupBy()` / `Map.groupBy()` (ES2024):** Group array elements by a classifier function.
+- **Well-formed Unicode Strings (ES2024):** `String.prototype.isWellFormed()` and `toWellFormed()`.
+- **Set Methods (ES2025):** `union()`, `intersection()`, `difference()`, `symmetricDifference()`, `isSubsetOf()`, `isSupersetOf()`, `isDisjointFrom()`.
+- **Iterator Helpers (ES2025):** Global `Iterator` and lazy `.map()`, `.filter()`, `.take()`, `.drop()`, `.flatMap()`, `.toArray()` methods.
+- **`RegExp.escape()` & Modifier Flags (ES2025):** Safely escape special characters for RegExp construction and toggle flags inline.
+- **Import Attributes (ES2025):** `import data from './data.json' with { type: 'json' }`.
+- **`Float16Array` (ES2025):** 16-bit floating-point typed arrays for ML/graphics payloads.
+- **`Promise.try()` (ES2025):** Safely start a promise chain from a synchronous or asynchronous function.
+
+### ES2026 (17th Edition, June 2026)
+- **`Array.fromAsync()`:** Asynchronously collect async iterables or promise-yielding iterables into an array.
+- **`Error.isError()`:** Reliable cross-realm error detection replacing fragile `instanceof Error`.
+- **`Math.sumPrecise()`:** Sum iterables of numbers with reduced floating-point accumulation error.
+- **`Uint8Array` Base64 & Hex:** Native `toBase64()`, `fromBase64()`, `toHex()`, and `fromHex()`.
+- **`Map` / `WeakMap` Upsert:** `getOrInsert()` and `getOrInsertComputed()` eliminate manual `has`/`set` boilerplate.
+- **`JSON.parse` Source Text Access & `JSON.rawJSON()`:** Safe raw JSON segment serialization (e.g., exact `BigInt` values).
+- **`Iterator.concat()`:** Concatenate multiple iterables into a single lazy iterator sequence.
+
+### Stage 4 & Modern Node.js LTS (22 / 24 / 26)
+- **Temporal API (Stage 4; enabled natively in Node.js 26 LTS):** Modern, timezone-safe replacement for `Date`.
+- **Explicit Resource Management (Stage 4):** `using` and `await using` with `Symbol.dispose` / `Symbol.asyncDispose` for deterministic cleanup.
 - **Decorators (Stage 3):** Class and method decorators for cross-cutting concerns.
-- **`Promise.try()`:** Safely start a promise chain from a synchronous or asynchronous function.
-- **Well-formed Unicode Strings:** `String.prototype.isWellFormed()` and `toWellFormed()`.
-- **Temporal API (Stage 3):** A modern replacement for the `Date` object, providing robust date/time arithmetic.
-- **Explicit Resource Management (Stage 3):** `using` keyword with `Symbol.dispose` for deterministic cleanup.
+- **Node.js Runtime Standards:** `require(esm)` interoperability, native `fetch` with `AbortSignal.timeout()`, and built-in `node:test`.
 
 ## Coding Standards
 - **Variable Declarations:** Always use `const` by default; use `let` only when reassignment is necessary. Never use `var`.
@@ -120,9 +133,11 @@ metadata:
 
 ## Documentation
 ### Official References
-- [ECMAScript 2025 Language Specification](https://tc39.es/ecma262/)
-- [TC39 Proposals (Stage 3+)](https://github.com/tc39/proposals/blob/main/README.md)
+- [ECMAScript Language Specification (ECMA-262)](https://tc39.es/ecma262/)
+- [TC39 Finished Proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md)
 - [MDN Web Docs - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [Node.js Releases & LTS Schedule](https://nodejs.org/en/about/previous-releases)
+- [Node.js ESM Documentation](https://nodejs.org/api/esm.html)
 
 ### Internal References
 - [JavaScript Coding Style and Naming Conventions Guide](reference/coding-style.md)

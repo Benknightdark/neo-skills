@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.109.0](https://github.com/Benknightdark/neo-skills/compare/neo-skills-v0.108.0...neo-skills-v0.109.0) (2026-12-31)
+
+
+### Features
+
+* **testing:** 新增 neo-testing 單元測試與端對端測試技能 ([254f98f](https://github.com/Benknightdark/neo-skills/commit/254f98f41f05debe2e4105706696a6b80dfd01b6))
+* **testing:** 新增 neo-testing 單元測試與端對端測試技能 ([6dfa594](https://github.com/Benknightdark/neo-skills/commit/6dfa5943373aa1dafc8d280f06e7670545368b74))
+
 ## [0.108.0](https://github.com/Benknightdark/neo-skills/compare/neo-skills-v0.107.0...neo-skills-v0.108.0) (2026-12-31)
 
 

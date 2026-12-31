@@ -1,0 +1,82 @@
+[
+  {
+    "query": "幫我為購物車折扣邏輯撰寫單元測試",
+    "should_trigger": true
+  },
+  {
+    "query": "幫我設計結帳流程的 E2E 測試",
+    "should_trigger": true
+  },
+  {
+    "query": "幫我審查現有測試並找出不穩定的原因",
+    "should_trigger": true
+  },
+  {
+    "query": "登入案例在 CI 平行執行時會互相登出，該怎麼隔離？",
+    "should_trigger": true
+  },
+  {
+    "query": "把這組依賴系統日期的單元測試改成可重複執行。",
+    "should_trigger": true
+  },
+  {
+    "query": "這些 Playwright 案例用了很多固定等待，請改成條件斷言。",
+    "should_trigger": true
+  },
+  {
+    "query": "請找出折扣函式的測試漏掉哪些邊界條件。",
+    "should_trigger": true
+  },
+  {
+    "query": "所有驗證規則都跑瀏覽器太慢了，怎麼分配測試層級？",
+    "should_trigger": true
+  },
+  {
+    "query": "請審查這段單元測試是否過度使用 Mock。",
+    "should_trigger": true
+  },
+  {
+    "query": "用現有框架補一個手機下單到看到訂單明細的端對端案例。",
+    "should_trigger": true
+  },
+  {
+    "query": "只執行 npm test 並回報結果。",
+    "should_trigger": false
+  },
+  {
+    "query": "請用 BDD 做 Example Mapping。",
+    "should_trigger": false
+  },
+  {
+    "query": "把使用者故事改寫成 Gherkin 規格。",
+    "should_trigger": false
+  },
+  {
+    "query": "幫我設定 Cucumber 的步驟定義。",
+    "should_trigger": false
+  },
+  {
+    "query": "用 Playwright 擷取首頁截圖做簡報。",
+    "should_trigger": false
+  },
+  {
+    "query": "幫我把 CI 的測試報告上傳到成品區。",
+    "should_trigger": false
+  },
+  {
+    "query": "審查這份 PR 的命名與格式。",
+    "should_trigger": false
+  },
+  {
+    "query": "請修正購物車頁面的按鈕樣式。",
+    "should_trigger": false
+  },
+  {
+    "query": "請用壓力測試衡量每秒請求數。",
+    "should_trigger": false
+  },
+  {
+    "query": "將這份單元測試教學翻譯成英文。",
+    "should_trigger": false
+  }
+]

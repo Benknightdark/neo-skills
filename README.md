@@ -7,7 +7,7 @@
   <img src="images/banner.png" alt="Neo Skills extension banner" width="100%">
 </p>
 
-**Neo Skills** 提供可安裝的 AI Agent 技能模組。每個技能以 `SKILL.md` 定義，涵蓋語言、框架、DevOps、Code Review、需求釐清、Agent 治理與文字潤飾。支援 Agent Skills 的工具可以在需要時載入完整規則，不必把所有規則放進單一系統提示詞。
+**Neo Skills** 提供可安裝的 AI Agent 技能模組。每個技能以 `SKILL.md` 定義，涵蓋語言、框架、DevOps、測試設計、Code Review、需求釐清、Agent 治理與文字潤飾。支援 Agent Skills 的工具可以在需要時載入完整規則，不必把所有規則放進單一系統提示詞。
 
 專案包含：
 
@@ -63,6 +63,7 @@
 | 技能開發 | `generate-skill` | 建立、更新、審查或最佳化 Agent Skill，包括規格、觸發描述、延伸資源、評估資料和設計模式。 |
 | 可觀測性 | `neo-opentelemetry` | 解釋 OpenTelemetry 概念、規劃或審查 Collector 架構與設定、處理維運排障、安全、零程式 instrumentation 及相容性遷移。 |
 | queue | `neo-rabbitmq` | 以 RabbitMQ 4.4（相容 4.3）為預設，提供語言中立的訊息拓撲、Broker 營運、監控排障與效能優化指引。 |
+| 測試設計 | `neo-testing` | 規劃測試分層、撰寫與審查單元測試及端對端測試，排查偶發失敗與測試隔離問題。 |
 | BDD | `neo-bdd` | 當使用者明確要求使用 BDD（Behaviour-Driven Development）時，協助進行 Example Mapping、撰寫 Gherkin `.feature` 規格，或以 JavaScript (`@cucumber/cucumber`) 實作與審查驗收測試。 |
 | 資安審核 | `neo-mas-app-audit` | 僅當使用者明確要求依《行動應用 App 基本資安檢測基準 V4.0》審核自開發 App 時觸發；調用前自動檢查官網基準更新，並回傳固定 6 章節審核報告。 |
 | 文字潤飾 | `neo-stop-slop` | 去除繁中或英文中的 AI 腔、贅詞和公式化句式，適用於文件、註解、commit message 和 PR 說明。 |
@@ -161,5 +162,8 @@ npx -p @moon791017/neo-skills install-system-instructions \
 | 規劃 OpenTelemetry | `neo-opentelemetry` | `幫我審查 Collector 架構、韌性、安全與零程式觀測方案` |
 | 設計 RabbitMQ 系統 | `neo-rabbitmq` | `請分析 RabbitMQ Queue 堆積、叢集營運與效能瓶頸` |
 | 去掉 AI 腔 | `neo-stop-slop` | `把這段 PR 說明改得自然、直接一點` |
+| 撰寫單元測試 | `neo-testing` | `幫我為購物車折扣邏輯撰寫單元測試` |
+| 設計端對端測試 | `neo-testing` | `幫我設計結帳流程的 E2E 測試` |
+| 審查測試穩定性 | `neo-testing` | `幫我審查現有測試並找出不穩定的原因` |
 | 導入 BDD 與 Cucumber-JS | `neo-bdd` | `幫我用 BDD 進行 Example Mapping 並產生 Gherkin .feature 與 Cucumber-JS 測試` |
 | 審核 App 是否符合 MAS 資安基準 | `neo-mas-app-audit` | `請依行動應用 App 基本資安檢測基準審核我這個 App 專案是否合規` |
